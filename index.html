@@ -60,13 +60,15 @@ const NEGOCIO = {
 <meta name="geo.region" content="PE-ARE">
 <meta name="geo.placename" content="Arequipa">
 <meta name="geo.position" content="-16.349224;-71.583772">
-<!-- Vista previa en WhatsApp. Al publicar, antepone tu dominio a la imagen:
-     https://[FALTA: dominio]/media/vista-previa.jpg -->
+<link rel="canonical" href="https://powerdesk.bmj.com.pe/">
+<!-- Vista previa en WhatsApp -->
+<meta property="og:url" content="https://powerdesk.bmj.com.pe/">
+<meta property="og:site_name" content="Powerdesk Arequipa">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
 <meta property="og:title" content="Powerdesk Arequipa">
 <meta property="og:description" content="Sistemas hidráulicos para maquinaria pesada. Cotiza por WhatsApp.">
-<meta property="og:image" content="media/vista-previa.jpg">
+<meta property="og:image" content="https://powerdesk.bmj.com.pe/media/vista-previa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -292,7 +294,7 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
 
   // Datos para Google. Lo que aún falta no se publica.
   const listo = v => !v.includes("[FALTA");
-  const ld = { "@context": "https://schema.org", "@type": "LocalBusiness", name: N.nombre, description: `${N.rubro} en ${N.ciudad}`,
+  const ld = { "@context": "https://schema.org", "@type": "LocalBusiness", name: N.nombre, url: "https://powerdesk.bmj.com.pe/", description: `${N.rubro} en ${N.ciudad}`,
     telephone: "+" + N.whatsapp, image: new URL("media/vista-previa.jpg", location.href).href,
     address: { "@type": "PostalAddress", addressLocality: N.ciudad, addressCountry: "PE", ...(listo(N.direccion) && { streetAddress: N.direccion }) },
     geo: { "@type": "GeoCoordinates", latitude: N.lat, longitude: N.lng },
