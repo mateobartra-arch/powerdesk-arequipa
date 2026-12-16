@@ -32,10 +32,10 @@ const NEGOCIO = {
   logoMarca: "media/logo-marca.png",    // menú y pie de página
   mensajeGeneral: "Hola Powerdesk, quiero cotizar un servicio.",
   serviciosPrincipales: [
-    { nombre: "Sistemas hidráulicos",    foto: "media/sistemas.webp",  mensaje: "Hola Powerdesk, necesito revisar un sistema hidráulico." },
-    { nombre: "Cilindros hidráulicos",   foto: "media/cilindros.webp", mensaje: "Hola Powerdesk, quiero cotizar un trabajo en un cilindro hidráulico." },
-    { nombre: "Mangueras y conexiones",  foto: "media/mangueras.webp", mensaje: "Hola Powerdesk, necesito mangueras o conexiones hidráulicas." },
-    { nombre: "Bombas y válvulas",       foto: "media/bombas.webp",    mensaje: "Hola Powerdesk, quiero consultar por una bomba o válvula hidráulica." }
+    { nombre: "Sistemas hidráulicos", detalle: "La fuerza que mueve tu equipo.",  mensaje: "Hola Powerdesk, necesito revisar un sistema hidráulico." },
+    { nombre: "Cilindros hidráulicos", detalle: "El pistón que levanta toda la carga.", mensaje: "Hola Powerdesk, quiero cotizar un trabajo en un cilindro hidráulico." },
+    { nombre: "Mangueras y conexiones", detalle: "Por aquí pasa toda la presión.", mensaje: "Hola Powerdesk, necesito mangueras o conexiones hidráulicas." },
+    { nombre: "Bombas y válvulas", detalle: "El corazón del sistema.",    mensaje: "Hola Powerdesk, quiero consultar por una bomba o válvula hidráulica." }
   ],
   serviciosSecundarios: [
     { nombre: "Maquinaria pesada",   foto: "media/maquinaria.webp", mensaje: "Hola Powerdesk, quiero consultar por un equipo de maquinaria pesada." },
@@ -50,15 +50,12 @@ const NEGOCIO = {
   }
 };
 /* FUENTES DE FOTOS Y VIDEO (uso gratuito)
-   Portada:    Özgür Sürmeli   https://www.pexels.com/video/construction-trucks-in-barren-landscape-33961069/
-   Sistemas:   Tatiana Zhukova https://unsplash.com/photos/E3mqhLHvfP8
-   Cilindros:  David Birozy    https://unsplash.com/photos/sWGevRzzsuU
-   Mangueras:  Justus Menke    https://unsplash.com/photos/4Clam_475mk
-   Bombas:     David Birozy    https://unsplash.com/photos/8IbaIKwE5vk
+   Camión:     https://www.pexels.com/photo/blue-dump-truck-at-construction-site-in-autumn-29174548/
+               (recortado en piezas; cabina pintada de rojo y marcas ajenas borradas)
+   Video:      Özgür Sürmeli   https://www.pexels.com/video/construction-trucks-in-barren-landscape-33961069/
    Maquinaria: Troy Mortier    https://unsplash.com/photos/OGd9cHl0yXs
    Torno:      mick henson     https://unsplash.com/photos/LeMks09eu4U
    Soldadura:  Morteza Mohammadi https://unsplash.com/photos/ZkvJnta6bAI
-   Invitación: omid roshan     https://unsplash.com/photos/Evss0Whf5OI
    Mapa:       Leaflet y OpenStreetMap */
 </script>
 <title>Powerdesk Arequipa | Sistemas hidráulicos para maquinaria pesada</title>
@@ -80,225 +77,180 @@ const NEGOCIO = {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="media/favicon.png">
-<link rel="preload" as="image" href="media/portada-vertical.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
-<link rel="preload" as="image" href="media/portada.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="media/camion-base.webp" fetchpriority="high">
+<link rel="preload" as="image" href="media/camion-tolva.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&display=swap">
 <style>
-:root{--tinta:#101113;--gris:#5c6067;--linea:#e2e4e7;--niebla:#f2f3f4;--pin:#e10f17;--r:12px;--lado:clamp(20px,4.4vw,64px);--aire:clamp(88px,12vw,176px);--curva:cubic-bezier(.2,.7,.2,1)}
+:root{--negro:#0a0a0b;--gris:#a8a6a3;--pin:#e10f17;--r:12px;--lado:clamp(20px,4vw,64px);--curva:cubic-bezier(.2,.7,.2,1);--titular:Anton,Impact,"Arial Narrow",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
-body{font:400 17px/1.5 Archivo,system-ui,sans-serif;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;background:var(--negro)}
+body{font:400 17px/1.5 Archivo,system-ui,sans-serif;color:#fff;background:var(--negro);-webkit-font-smoothing:antialiased}
 img,video{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:var(--r)}
-.sobre-foto :focus-visible,.sobre-foto:focus-visible{outline-color:#fff}
-h1,h2{font-weight:600;word-spacing:.06em;letter-spacing:-.05em;line-height:.94;text-wrap:balance}
-h2{font-size:clamp(42px,6.4vw,96px)}
-.saltar{position:fixed;left:12px;top:-80px;z-index:60;background:#fff;padding:12px 18px;border-radius:var(--r)}
-.saltar:focus{top:12px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:var(--r)}
+h1,h2,h3{font-family:var(--titular);font-weight:400;text-transform:uppercase;line-height:1.16;letter-spacing:-.005em;text-wrap:balance}
+.saltar{position:fixed;left:12px;top:-80px;z-index:60;background:#fff;color:#000;padding:12px 18px;border-radius:99px}.saltar:focus{top:12px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:var(--r);font-weight:600;letter-spacing:-.01em;background:var(--tinta);color:#fff;transition:background .25s,color .25s}
-.btn:hover{background:#2c2e33}
-.btn svg{width:20px;height:20px;flex:none}
-.btn.claro{background:#fff;color:var(--tinta)}.btn.claro:hover{background:#dfe1e4}
-.btn.vidrio{background:#1011138c;color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.btn.vidrio:hover{background:#101113d9}
-.btn.suave{background:var(--niebla);color:var(--tinta)}.btn.suave:hover{background:var(--linea)}
-
-.menu{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;height:112px;padding:0 var(--lado);color:#fff;transition:height .35s var(--curva),background .35s,color .35s,box-shadow .35s}
-.menu.lleno{height:84px;background:#fff;color:var(--tinta);box-shadow:0 1px 0 var(--linea)}
-.marca{display:flex;align-items:center;gap:16px;font-weight:600;letter-spacing:-.04em;font-size:28px;line-height:1}
-.marca .ciudad{display:block;margin-top:5px;font-size:17px;font-weight:500;letter-spacing:-.02em}
-.marca img{width:122px;height:86px;padding:8px 10px;border-radius:var(--r);background:#fff;object-fit:contain;transition:width .35s var(--curva),height .35s var(--curva),padding .35s var(--curva)}
-.menu.lleno .marca img{width:96px;height:68px;padding:0}
-.menu nav{display:flex;gap:clamp(16px,2.4vw,34px);font-weight:500;font-size:16px}
-.menu nav a{padding:10px 0}.menu nav a:hover{text-decoration:underline;text-underline-offset:5px}
-
-.portada{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:var(--tinta);color:#fff;display:flex;align-items:flex-end}
-.portada .fondo,.portada .fondo *{position:absolute;inset:0;width:100%;height:100%}
-.portada video{opacity:0;transition:opacity 1s}.portada video.lista{opacity:1}
-.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(#10111373,transparent 22%,transparent 38%,#101113d1 88%)}
-.portada .texto{position:relative;z-index:2;width:100%;padding:0 var(--lado) clamp(28px,4.4vw,60px)}
-h1{font-size:clamp(50px,7.8vw,136px);letter-spacing:-.06em;line-height:.9;max-width:11ch}
-.portada p{margin:22px 0 28px;font-size:clamp(17px,1.5vw,21px);max-width:30ch;line-height:1.35}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;font-weight:600;background:#fff;color:#0a0a0b;transition:background .25s,color .25s}
+.btn:hover{background:#d9d7d4}.btn svg{width:20px;height:20px;flex:none}
+.btn.linea{background:#0a0a0b59;color:#fff;box-shadow:inset 0 0 0 1px #fff}.btn.linea:hover{background:#fff;color:#0a0a0b}
 .acciones{display:flex;flex-wrap:wrap;gap:10px}
-.pausa{position:absolute;z-index:3;right:var(--lado);top:116px;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r);background:#10111380;color:#fff}
-.pausa svg{width:16px;height:16px}
 
-section{padding:var(--aire) var(--lado) 0;scroll-margin-top:calc(44px - var(--aire))}
-.titulo{margin-bottom:clamp(32px,4.5vw,68px)}
+/* Barra inferior */
+.barra{position:fixed;z-index:50;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px}
+.barra a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 19px;border-radius:99px;font-weight:500;font-size:16px;white-space:nowrap;background:#0a0a0b8c;box-shadow:inset 0 0 0 1px #ffffffd9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .25s,color .25s}
+.barra a:hover{background:#fff;color:#0a0a0b}.barra svg{width:18px;height:18px}
+.barra .logo,.barra .logo:hover{width:112px;height:80px;padding:8px 10px;border-radius:16px;background:#fff;box-shadow:0 8px 30px #0008}
+.barra .logo img{object-fit:contain}
 
-.paneles{display:flex;gap:10px;height:min(66vh,680px);min-height:440px}
-.panel{position:relative;flex:1;min-width:0;border-radius:var(--r);overflow:hidden;color:#fff;background:var(--tinta);transition:flex-grow .7s var(--curva)}
-.panel::after,.tarjeta .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#101113d9)}
-.panel img{position:absolute;inset:0}
-.panel div{position:absolute;z-index:1;left:24px;right:20px;bottom:22px}
-.panel b{display:block;font-weight:600;font-size:clamp(24px,2.1vw,34px);line-height:1;letter-spacing:-.04em}
-.cotiza{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:16px;font-weight:500}
+/* Escena del camión */
+.escena{position:relative;height:720vh;height:720svh}
+.cuadro{position:sticky;top:0;height:100vh;height:100svh;min-height:500px;overflow:hidden;background:linear-gradient(#0d0d0f,#1d1b1a 38%,#4a423a 74%,#2c2621 79%,#0d0c0b)}
+.cuadro::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 60% 72%,#8d7a6566,transparent)}
+.cuadro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.velo{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:var(--velo,0);background:linear-gradient(90deg,#0a0a0bf2 8%,#0a0a0bb8 38%,transparent 66%)}
+.cuadro::after{content:"";position:absolute;z-index:3;inset:auto 0 0;height:24%;background:linear-gradient(transparent,#0a0a0bd9);pointer-events:none}
+.gigante{position:absolute;z-index:1;left:0;right:0;top:clamp(20px,3.4vh,44px);text-align:center;font-family:var(--titular);font-size:min(22.3vw,62vh);line-height:1.04;text-transform:uppercase;white-space:nowrap;will-change:transform,opacity}
+.lema{position:absolute;z-index:4;left:var(--lado);right:var(--lado);bottom:124px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.lema p{font-size:clamp(18px,1.5vw,23px);line-height:1.3;max-width:24ch;font-weight:500}
+.paso{position:absolute;z-index:4;left:var(--lado);top:50%;width:min(46vw,760px);transform:translateY(-54%);visibility:hidden;opacity:0}
+.paso h2{font-size:clamp(64px,8.6vw,164px)}
+.paso p{margin:20px 0 26px;font-size:clamp(19px,1.6vw,25px);line-height:1.3;max-width:30ch}
+.paso.auxilio{left:auto;right:var(--lado);top:6vh;width:43vw;transform:none}
+.paso.auxilio h2{font-size:min(6.4vw,13vh)}.paso.auxilio p{margin:10px 0 20px;max-width:44ch}
+
+/* Pantalla partida */
+.partida{display:flex;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.mitad{position:relative;flex:1;min-width:0;overflow:hidden;transition:flex-grow .8s var(--curva)}
+.mitad img{position:absolute;inset:0;filter:saturate(.8) brightness(.78);transition:filter .6s}
+.mitad::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0b73,transparent 40%,#0a0a0bd9)}
+.mitad div{position:absolute;z-index:1;top:clamp(28px,5vh,56px);left:clamp(18px,2.2vw,36px);right:12px}
+.mitad h3{font-size:clamp(44px,6vw,116px)}
+.cotiza{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:42px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px #fff;font-weight:500}
 .cotiza svg{width:18px;height:18px}
-@media (hover:hover) and (min-width:861px){.paneles .panel:hover,.paneles .panel:focus-visible{flex-grow:2.1}}
+.mitad:hover .cotiza{background:#fff;color:#0a0a0b}
+@media (hover:hover) and (min-width:861px){.mitad:hover,.mitad:focus-visible{flex-grow:1.7}.mitad:hover img{filter:none}}
 
-.urgente{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.urgente:hover{text-decoration-thickness:2px}
-.portada .urgente{display:inline-block;margin-top:10px}
-.auxilio{padding-top:10px;scroll-margin-top:0}
-.auxilio>div{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px;padding:clamp(28px,4vw,60px);border-radius:var(--r);background:var(--tinta);color:#fff}
-.auxilio h2{font-size:clamp(38px,5vw,76px)}.auxilio p{margin-top:16px;font-size:19px;line-height:1.4;max-width:40ch}
-.btn.linea{box-shadow:inset 0 0 0 1px #ffffff66}
-.secundarios{padding-top:clamp(64px,8vw,112px)}
-.secundarios h2{font-size:clamp(32px,3.8vw,56px)}
-.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
-.tarjeta .foto{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--niebla)}
-.tarjeta .foto::after{display:none}
-.tarjeta b{display:block;margin-top:18px;font-weight:600;font-size:24px;letter-spacing:-.035em;line-height:1.1}
-.tarjeta .cotiza{margin-top:6px;color:var(--gris)}
-.tarjeta:hover .cotiza{color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
-
-.lugar{position:relative}
-#mapa{height:min(84vh,780px);min-height:560px;border-radius:var(--r);background:#e6e7e9;z-index:0;isolation:isolate}
-#mapa .leaflet-tile-pane{filter:grayscale(1) contrast(.88) brightness(1.08)}
-#mapa .leaflet-control-attribution{font:12px Archivo,sans-serif}
-.ficha{position:absolute;z-index:2;left:24px;top:24px;width:min(400px,calc(100% - 48px));padding:28px;background:#fff;border-radius:var(--r);box-shadow:0 18px 50px #10111326}
+/* Ubicación */
+.lugar{position:relative;height:100vh;height:100svh;min-height:680px;background:#151515}
+#mapa{position:absolute;inset:0;background:#151515;z-index:0;isolation:isolate}
+#mapa .leaflet-tile-pane{filter:invert(1) grayscale(1) contrast(.9) brightness(.78)}
+#mapa .leaflet-control-attribution{font:12px Archivo,sans-serif;background:#0a0a0bb3;color:#cfcdca}#mapa .leaflet-control-attribution a{color:#fff}
+#mapa .leaflet-control-zoom a{background:#0a0a0b;color:#fff;border-color:#444}
+.lugar::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0a0a0bf2 12%,#0a0a0b99 40%,transparent 62%)}
+.ficha{position:absolute;z-index:2;left:var(--lado);top:50%;transform:translateY(-54%);width:min(520px,calc(100% - 2*var(--lado)))}
+.ficha h2{font-size:clamp(64px,8.6vw,150px);margin-bottom:24px}
 .ficha dt{color:var(--gris);font-size:15px}
-.ficha dd{font-size:20px;font-weight:500;letter-spacing:-.02em;line-height:1.3;margin-bottom:18px}
-.ficha .acciones .btn{flex:1 1 130px;padding:0 14px}
-.ficha .distancia{width:100%;margin-top:10px}
-.ficha output{display:block;font-size:16px;line-height:1.4}
-.ficha output:not(:empty){margin-top:14px}
+.ficha dd{font-size:21px;font-weight:500;line-height:1.3;margin-bottom:16px}
+.urgente{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.urgente:hover{text-decoration-thickness:2px}
+.ficha .acciones{margin-top:24px}
+.ficha output{display:block;font-size:16px;line-height:1.4}.ficha output:not(:empty){margin-top:14px}
 .pin{position:relative;width:64px;height:78px}
 .pin::before{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--pin);animation:onda 2.2s ease-out infinite}
 .pin span{position:absolute;inset:0 0 14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pin);box-shadow:0 8px 20px #10111359;width:64px;height:64px}
 .pin img{position:absolute;left:8px;top:8px;width:48px!important;height:48px!important;max-width:none!important;border-radius:50%;background:#fff;object-fit:contain}
 @keyframes onda{from{transform:scale(1);opacity:.7}to{transform:scale(5.5);opacity:0}}
 
-.franja{position:relative;margin-top:var(--aire);padding:0;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;background:var(--tinta);overflow:hidden}
-.franja picture{position:absolute;inset:0}
-.franja::after{content:"";position:absolute;inset:0;background:linear-gradient(#10111326,#101113d6)}
-.franja .texto{position:relative;z-index:1;padding:clamp(40px,6vw,88px) var(--lado)}
-.franja h2{max-width:13ch}.franja p{margin:20px 0 28px;font-size:19px;max-width:44ch}
+/* Cierre */
+.franja{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.franja .fondo,.franja .fondo *{position:absolute;inset:0;width:100%;height:100%}
+.franja::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0b99,#0a0a0b59 45%,#0a0a0b)}
+.franja .texto{position:relative;z-index:1;padding:0 var(--lado) 60px}
+.franja h2{font-size:clamp(66px,12.4vw,240px)}.franja p{margin:22px auto 28px;font-size:clamp(18px,1.5vw,22px);max-width:42ch}
+.pausa{position:absolute;z-index:3;right:var(--lado);top:28px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px #fff;background:#0a0a0b80}.pausa svg{width:15px;height:15px}
+footer{padding:40px var(--lado) 140px;text-align:center}
+.numero{display:inline-block;font-family:var(--titular);font-size:min(18.4vw,420px);line-height:1.04;white-space:nowrap}
+.numero:hover{color:#cfcdca}
+.pie{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;margin-top:24px;color:var(--gris)}.pie a:hover{color:#fff}
 
-footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--lado) 36px}
-.numero{display:inline-block;margin-top:14px;font-weight:600;font-size:clamp(50px,14.4vw,236px);letter-spacing:-.065em;line-height:.9;word-spacing:.06em;white-space:nowrap}
-.numero:hover{color:#c9ccd1}
-.pie{display:flex;flex-wrap:wrap;gap:28px 64px;justify-content:space-between;align-items:flex-end;margin-top:clamp(48px,7vw,104px);color:#b4b8be;font-size:16px}
-.pie nav{display:flex;gap:24px}.pie a:hover{color:#fff}
-.pie .marca{color:#fff;font-size:clamp(30px,3vw,44px);gap:22px}.pie .marca .ciudad{font-size:.6em}
-.pie .marca img{width:clamp(148px,15vw,220px);height:auto;padding:14px 16px}
-
-.flota{position:fixed;z-index:40;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--tinta);color:#fff;box-shadow:0 0 0 2px #fff,0 10px 28px #1011134d;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility .3s}
-.flota.ver{opacity:1;visibility:visible;transform:none}.flota svg{width:28px;height:28px}
-
+@media (min-width:1100px){.lema{bottom:28px}}
 @media (max-width:860px){
-  .paneles{flex-direction:column;height:auto;min-height:0}
-  .panel{flex:none;height:62vw;max-height:420px}
-  .panel div{left:20px;bottom:18px;right:84px}
-  .panel b{font-size:28px}
-  .tarjetas{grid-template-columns:1fr;gap:32px}
-  .tarjeta{padding-right:0}
-  .lugar{margin:0 calc(-1*var(--lado))}
-  #mapa .leaflet-bottom{bottom:46px}
-  #mapa{border-radius:0;height:64svh;min-height:380px}
-  .ficha{position:relative;left:auto;top:auto;width:auto;margin:-44px 12px 0;padding:24px 20px}
+  .velo{background:linear-gradient(#0a0a0bf2 12%,#0a0a0ba6 40%,transparent 60%)}
+  .gigante{top:7vh;font-size:21.8vw}
+  .lema{flex-direction:column;align-items:flex-start;gap:16px;top:calc(7vh + 27vw);bottom:auto}
+  .paso,.paso.auxilio{left:var(--lado);right:var(--lado);top:6.5vh;width:auto;transform:none}
+  .paso h2,.paso.auxilio h2{font-size:min(17.3vw,11.6vh)}
+  .paso p{margin:12px 0 16px;font-size:19px}
+  .paso.auxilio h2{font-size:min(14.6vw,11.6vh)}.paso.auxilio .acciones{flex-wrap:nowrap}.paso.auxilio .btn{padding:0 18px;white-space:nowrap}
+  .paso.auxilio p{font-size:18px}
+  .partida{flex-direction:column;height:auto}
+  .mitad{flex:none;height:64vh;height:64svh}
+  .mitad h3{font-size:18vw}
+  .lugar{height:auto;min-height:0;padding-bottom:64px}
+  #mapa{position:relative;inset:auto;height:56vh;height:56svh}
+  .lugar::after{display:none}
+  .ficha{position:relative;left:auto;top:auto;transform:none;width:auto;padding:36px var(--lado) 0}
+  .ficha .acciones .btn{flex:1 1 130px;padding:0 14px}
+  .barra .opcional{display:none}
+  .barra{gap:8px}.barra a{padding:0 15px}
+  .barra .logo,.barra .logo:hover{width:98px;height:70px}
 }
-@media (max-width:520px){
-  .menu{height:100px}.menu.lleno{height:80px}
-  .menu .marca{font-size:24px;gap:12px}.menu .marca .ciudad{font-size:15px}
-  .menu .marca img{width:102px;height:72px;padding:6px 8px}.menu.lleno .marca img{width:88px;height:62px}
-  .menu nav a[href="#servicios"]{display:none}
-  .pausa{top:104px}
-  .portada .btn{flex:1 1 100%}.auxilio .acciones{width:100%}.auxilio .btn{flex:1 1 130px;padding:0 14px}
-  .menu nav{font-size:15px;gap:16px}
-}
-@media (max-width:359px){.pie .marca{font-size:24px;gap:14px}.pie .marca img{width:124px}.menu .marca{font-size:20px;gap:10px}.menu .marca img,.menu.lleno .marca img{width:78px;height:56px}}
-@media (max-height:560px) and (orientation:landscape){h1{font-size:15vh}.portada{min-height:340px}.portada p{margin:12px 0 16px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:359px){.barra{gap:6px}.barra a{padding:0 11px;font-size:15px}.barra .logo,.barra .logo:hover{width:84px;height:60px}}
+@media (max-height:560px) and (orientation:landscape){.paso h2,.paso.auxilio h2{font-size:17vh}.paso p{margin:8px 0 12px;font-size:16px}.lema{bottom:96px}.barra .logo,.barra .logo:hover{width:76px;height:54px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <a class="saltar" href="#servicios">Ir a los servicios</a>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.100Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.500-1.300-3.400-3-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.500c-.2 0-.4.1-.7.3-.2.3-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.2 1.800 2.800 4.500 3.900 1.700.7 2.300.8 3.100.7.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.500-.3Z"/></symbol></svg>
 
-<header class="menu sobre-foto" id="menu">
-  <a class="marca" href="#inicio" aria-label="Powerdesk Arequipa, ir al inicio"><img data-logo src="media/logo-marca.png" alt="" width="496" height="346"><span>Powerdesk<span class="ciudad">Arequipa</span></span></a>
-  <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#ubicacion">Ubicación</a></nav>
-</header>
+<nav class="barra" aria-label="Principal">
+  <a class="opcional" href="#servicios">Servicios</a>
+  <a href="#ubicacion">Ubicación</a>
+  <a class="logo" href="#inicio" aria-label="Powerdesk Arequipa, ir al inicio"><img data-logo src="media/logo-marca.png" alt="" width="496" height="346"></a>
+  <a class="opcional" href="#auxilio">Auxilio 24/7</a>
+  <a data-wa target="_blank" rel="noopener" href="https://wa.me/51916250767"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+</nav>
 
 <main>
-<div class="portada sobre-foto" id="inicio">
-  <div class="fondo" aria-hidden="true">
-    <picture><source media="(max-aspect-ratio: 4/5)" srcset="media/portada-vertical.webp"><img src="media/portada.webp" alt="" fetchpriority="high"></picture>
-    <video id="video" muted loop playsinline preload="none" tabindex="-1"></video>
+<section class="escena" id="inicio" aria-label="Servicios hidráulicos">
+  <div class="cuadro" id="cuadro">
+    <h1 class="gigante" id="gigante" aria-label="Powerdesk Arequipa">Powerdesk</h1>
+    <canvas id="camion" role="img" aria-label="Tractocamión que levanta la tolva con su sistema hidráulico"></canvas>
+    <div class="velo"></div>
+    <div class="lema" id="lema">
+      <p><span data-t="rubro">Sistemas hidráulicos para maquinaria pesada</span> en <span data-t="ciudad">Arequipa</span></p>
+      <a class="btn" data-wa target="_blank" rel="noopener" href="https://wa.me/51916250767"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
+    </div>
+    <div id="pasos"></div>
   </div>
+</section>
+
+<section class="partida" id="partida" aria-label="También en el taller"></section>
+
+<section class="lugar" id="ubicacion">
+  <div id="mapa" role="region" aria-label="Mapa con la ubicación del taller"></div>
+  <div class="ficha">
+    <h2>Ven al taller</h2>
+    <dl>
+      <dt>Dirección</dt><dd><span data-t="direccion"></span>, <span data-t="ciudad"></span></dd>
+      <dt>Horario</dt><dd><span data-t="horarioDias"></span>, <span data-t="horarioHoras"></span></dd>
+      <dt>Fuera de horario</dt><dd><a class="urgente" data-tel data-aux href="tel:+51916250767">Auxilio mecánico 24/7</a></dd>
+    </dl>
+    <div class="acciones">
+      <a class="btn" id="gmaps" target="_blank" rel="noopener">Google Maps</a>
+      <a class="btn" id="waze" target="_blank" rel="noopener">Waze</a>
+      <button class="btn linea" id="distancia" type="button">¿A qué distancia estoy?</button>
+    </div>
+    <output id="resultado" aria-live="polite"></output>
+  </div>
+</section>
+
+<section class="franja">
+  <div class="fondo" aria-hidden="true"><picture><source media="(max-aspect-ratio: 4/5)" srcset="media/portada-vertical.webp"><img src="media/portada.webp" alt="" loading="lazy"></picture><video id="video" muted loop playsinline preload="none" tabindex="-1"></video></div>
   <button class="pausa" id="pausa" type="button" aria-label="Pausar video" hidden></button>
-  <div class="texto">
-    <h1 data-t="frase">Tu hidráulica, en marcha</h1>
-    <p><span data-t="rubro">Sistemas hidráulicos para maquinaria pesada</span> en <span data-t="ciudad">Arequipa</span><br><a class="urgente" href="#auxilio" data-aux>Auxilio mecánico 24/7</a></p>
-    <div class="acciones">
-      <a class="btn claro" data-wa target="_blank" rel="noopener" href="https://wa.me/51916250767"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
-      <a class="btn vidrio" href="#ubicacion">Cómo llegar</a>
-    </div>
-  </div>
-</div>
-
-<section id="servicios">
-  <h2 class="titulo">¿Qué necesitas reparar?</h2>
-  <div class="paneles sobre-foto" id="paneles"></div>
-</section>
-
-<section class="auxilio" id="auxilio">
-  <div class="sobre-foto">
-    <div><h2 data-aux>Auxilio mecánico 24/7</h2><p id="aux-p"></p></div>
-    <div class="acciones">
-      <a class="btn claro" data-tel href="tel:+51916250767">Llamar ahora</a>
-      <a class="btn linea" id="aux-wa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
-    </div>
-  </div>
-</section>
-
-<section class="secundarios" aria-labelledby="t2">
-  <h2 class="titulo" id="t2">También en el taller</h2>
-  <div class="tarjetas" id="tarjetas"></div>
-</section>
-
-<section id="ubicacion">
-  <h2 class="titulo">Ven al taller</h2>
-  <div class="lugar">
-    <div id="mapa" role="region" aria-label="Mapa con la ubicación del taller"></div>
-    <div class="ficha">
-      <dl>
-        <dt>Dirección</dt><dd><span data-t="direccion"></span><br><span data-t="ciudad"></span></dd>
-        <dt>Horario</dt><dd><span data-t="horarioDias"></span><br><span data-t="horarioHoras"></span></dd>
-        <dt>Fuera de horario</dt><dd><a class="urgente" data-tel data-aux href="tel:+51916250767">Auxilio mecánico 24/7</a></dd>
-      </dl>
-      <div class="acciones">
-        <a class="btn" id="gmaps" target="_blank" rel="noopener">Google Maps</a>
-        <a class="btn" id="waze" target="_blank" rel="noopener">Waze</a>
-      </div>
-      <button class="btn suave distancia" id="distancia" type="button">¿A qué distancia estoy?</button>
-      <output id="resultado" aria-live="polite"></output>
-    </div>
-  </div>
-</section>
-
-<section class="franja sobre-foto">
-  <picture><source media="(max-width:700px)" srcset="media/invitacion-v.webp"><img src="media/invitacion.webp" alt="Camión minero en un paisaje árido" loading="lazy"></picture>
-  <div class="texto"><h2 id="inv-t"></h2><p id="inv-p"></p><a class="btn claro" id="inv-b" target="_blank" rel="noopener"></a></div>
+  <div class="texto"><h2 id="inv-t"></h2><p id="inv-p"></p><a class="btn" id="inv-b" target="_blank" rel="noopener"></a></div>
 </section>
 </main>
 
-<footer class="sobre-foto" id="pie">
-  <p>Escríbenos por WhatsApp</p>
+<footer>
   <a class="numero" data-wa data-t="telefonoVisible" target="_blank" rel="noopener" href="https://wa.me/51916250767">916 250 767</a>
-  <div class="pie">
-    <div><a class="marca" href="#inicio"><img data-logo src="media/logo-marca.png" alt="" width="496" height="346" loading="lazy"><span>Powerdesk<span class="ciudad">Arequipa</span></span></a></div>
-    <nav aria-label="Pie de página"><a data-tel href="tel:+51916250767">Llamar</a><a href="#servicios">Servicios</a><a href="#ubicacion">Ubicación</a></nav>
-  </div>
+  <div class="pie"><span data-t="nombre">Powerdesk Arequipa</span><a data-tel href="tel:+51916250767">Llamar</a><a href="#servicios">Servicios</a><a href="#ubicacion">Ubicación</a></div>
 </footer>
-
-<a class="flota" id="flota" data-wa target="_blank" rel="noopener" href="https://wa.me/51916250767" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script>
 (() => {
@@ -312,8 +264,6 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
   $$("[data-logo]").forEach(e => e.src = N.logoMarca);
   $$("[data-tel]").forEach(e => e.href = "tel:+" + N.whatsapp);
   $$("[data-aux]").forEach(e => e.textContent = N.auxilio.titulo);
-  $("#aux-p").textContent = N.auxilio.texto;
-  $("#aux-wa").href = wa(N.auxilio.mensaje);
   $("#gmaps").href = `https://www.google.com/maps/dir/?api=1&destination=${N.lat},${N.lng}`;
   $("#waze").href = `https://waze.com/ul?ll=${N.lat},${N.lng}&navigate=yes`;
   $("#inv-t").textContent = N.invitacion.titulo;
@@ -322,10 +272,11 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
   $("#inv-b").href = wa(N.invitacion.mensaje);
 
   // Servicios
-  $("#paneles").innerHTML = N.serviciosPrincipales.map(s =>
-    `<a class="panel" href="${wa(s.mensaje)}" target="_blank" rel="noopener"><img src="${s.foto}" alt="" loading="lazy" width="1100" height="1300"><div><b>${s.nombre}</b><span class="cotiza">${icono}Cotizar</span></div></a>`).join("");
-  $("#tarjetas").innerHTML = N.serviciosSecundarios.map(s =>
-    `<a class="tarjeta" href="${wa(s.mensaje)}" target="_blank" rel="noopener"><div class="foto"><img src="${s.foto}" alt="" loading="lazy" width="900" height="675"></div><b>${s.nombre}</b><span class="cotiza">${icono}Cotizar</span></a>`).join("");
+  $("#pasos").innerHTML = N.serviciosPrincipales.map((s, i) =>
+    `<article class="paso"${i ? "" : ' id="paso0"'}><h2>${s.nombre.replace(/ y /, " y\u00a0")}</h2><p>${s.detalle}</p><a class="btn" href="${wa(s.mensaje)}" target="_blank" rel="noopener">${icono}Cotizar</a></article>`).join("") +
+    `<article class="paso auxilio"><h2>${N.auxilio.titulo}</h2><p>${N.auxilio.texto}</p><div class="acciones"><a class="btn" href="tel:+${N.whatsapp}">Llamar ahora</a><a class="btn linea" href="${wa(N.auxilio.mensaje)}" target="_blank" rel="noopener">${icono}WhatsApp</a></div></article>`;
+  $("#partida").innerHTML = N.serviciosSecundarios.map(s =>
+    `<a class="mitad" href="${wa(s.mensaje)}" target="_blank" rel="noopener"><img src="${s.foto}" alt="" loading="lazy"><div><h3>${s.nombre}</h3><span class="cotiza">${icono}Cotizar</span></div></a>`).join("");
 
   // Datos para Google. Lo que aún falta no se publica.
   const listo = v => !v.includes("[FALTA");
@@ -337,31 +288,139 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
     makesOffer: [...N.serviciosPrincipales, ...N.serviciosSecundarios, { nombre: N.auxilio.titulo }].map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.nombre } })) };
   const j = document.createElement("script"); j.type = "application/ld+json"; j.textContent = JSON.stringify(ld); document.head.append(j);
 
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ------------------------------------------------------------------
+  // Escena: la tolva sube con el desplazamiento.
+  // Son tres piezas de una foto real. Medidas en "unidades" de esa foto.
+  // ------------------------------------------------------------------
+  const cv = $("#camion"), ctx = cv.getContext("2d"), escena = $("#inicio"), gig = $("#gigante"), lema = $("#lema"), pasos = [...$$(".paso")], cuadro = $("#cuadro");
+  const foto = src => { const i = new Image(); i.src = src; return i; };
+  const tolva = foto("media/camion-tolva.webp"), base = foto("media/camion-base.webp"), piston = foto("media/camion-piston.webp");
+  const EJE = [218, 834], ANCLA = [734, 250], PIE = [908, 792], LARGO = [78, 119, 120, 121, 120], ANCHO = [7.5, 11.1, 14.1, 17.3, 18.8], SUELO = 972;
+  const mezcla = (a, b, t) => a + (b - a) * t, limite = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), suave = t => t * t * (3 - 2 * t);
+  // Cada parada: p = avance, alza = tolva (0 a 1), x,y = punto que mira la cámara, v = unidades visibles a lo ancho, ax,ay = dónde queda ese punto, velo
+  const ANCHA = [
+    { p: 0,   alza: 0,   x: 765,  y: SUELO, v: 1640, ax: .5,  ay: .82, velo: 0 },
+    { p: .06, alza: 0,   x: 765,  y: SUELO, v: 1640, ax: .5,  ay: .82, velo: 0 },
+    { p: .2,  alza: .2,  x: 700,  y: 800,   v: 1500, ax: .66, ay: .62, velo: .8 },
+    { p: .28, alza: .26, x: 700,  y: 800,   v: 1480, ax: .66, ay: .62, velo: .8 },
+    { p: .38, alza: .5,  x: 870,  y: 620,   v: 860,  ax: .72, ay: .52, velo: 1 },
+    { p: .46, alza: .6,  x: 860,  y: 590,   v: 840,  ax: .72, ay: .52, velo: 1 },
+    { p: .56, alza: .68, x: 975,  y: 745,   v: 600,  ax: .72, ay: .48, velo: 1 },
+    { p: .64, alza: .72, x: 975,  y: 745,   v: 580,  ax: .72, ay: .48, velo: 1 },
+    { p: .73, alza: .78, x: 1040, y: 880,   v: 860,  ax: .68, ay: .6,  velo: 1 },
+    { p: .81, alza: .82, x: 1040, y: 880,   v: 840,  ax: .68, ay: .6,  velo: 1 },
+    { p: .92, alza: 1,   x: 765,  y: SUELO, v: 1640, ax: .48, ay: .84, velo: 0 },
+    { p: 1,   alza: 1,   x: 765,  y: SUELO, v: 1640, ax: .48, ay: .84, velo: 0 }];
+  const ALTA = [
+    { p: 0,   alza: 0,   x: 1030, y: SUELO, v: 860,  ax: .5,  ay: .8,  velo: 0 },
+    { p: .06, alza: 0,   x: 1030, y: SUELO, v: 860,  ax: .5,  ay: .8,  velo: 0 },
+    { p: .2,  alza: .2,  x: 560,  y: SUELO, v: 1000, ax: .5,  ay: .8,  velo: .4 },
+    { p: .28, alza: .28, x: 640,  y: SUELO, v: 980,  ax: .5,  ay: .8,  velo: .4 },
+    { p: .38, alza: .5,  x: 880,  y: 640,   v: 500,  ax: .55, ay: .64, velo: 1 },
+    { p: .46, alza: .6,  x: 860,  y: 620,   v: 500,  ax: .55, ay: .64, velo: 1 },
+    { p: .56, alza: .68, x: 985,  y: 760,   v: 330,  ax: .5,  ay: .64, velo: 1 },
+    { p: .64, alza: .72, x: 985,  y: 760,   v: 320,  ax: .5,  ay: .64, velo: 1 },
+    { p: .73, alza: .78, x: 960,  y: 890,   v: 480,  ax: .5,  ay: .66, velo: 1 },
+    { p: .81, alza: .82, x: 1010, y: 890,   v: 480,  ax: .5,  ay: .66, velo: 1 },
+    { p: .92, alza: 1,   x: 765,  y: SUELO, v: 1420, ax: .5,  ay: .8,  velo: 0 },
+    { p: 1,   alza: 1,   x: 765,  y: SUELO, v: 1420, ax: .5,  ay: .8,  velo: 0 }];
+  const TRAMOS = [[.12, .31], [.33, .49], [.51, .67], [.69, .84], [.87, 1.2]];
+  let an = 0, al = 0, dpr = 1, meta = 0, ahora = -1, visible = true, cam;
+
+  const medir = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); an = cuadro.clientWidth; al = cuadro.clientHeight;
+    cv.width = an * dpr; cv.height = al * dpr; cam = an / al < .95 ? ALTA : ANCHA; ahora = -1;
+  };
+  const camara = p => {
+    let i = 0; while (i < cam.length - 2 && p > cam[i + 1].p) i++;
+    const a = cam[i], b = cam[i + 1], t = suave(limite((p - a.p) / (b.p - a.p))), c = {};
+    for (const k in a) c[k] = mezcla(a[k], b[k], t);
+    c.v = Math.exp(mezcla(Math.log(a.v), Math.log(b.v), t)); return c;
+  };
+  const dibujar = p => {
+    const c = camara(p);
+    let z = an / c.v;
+    if (cam === ANCHA) z = Math.min(z, al / (c.v * .56));              // pantallas bajas: que entre la tolva arriba
+    const X = c.ax * an - c.x * z, Y = c.ay * al - c.y * z, S = z * dpr;
+    const mundo = (a = 1, b = 0, d = 0, e = 1, x = 0, y = 0) => ctx.setTransform(a * S, b * S, d * S, e * S, (X + x * z) * dpr, (Y + y * z) * dpr);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    // Suelo y sombra de contacto
+    mundo();
+    const sg = ctx.createLinearGradient(0, SUELO - 34, 0, SUELO + 320);
+    sg.addColorStop(0, "#5b4f4400"); sg.addColorStop(.1, "#5b4f44"); sg.addColorStop(.45, "#2b2520"); sg.addColorStop(1, "#0d0c0b");
+    ctx.fillStyle = sg; ctx.fillRect(-4000, SUELO - 34, 9000, 1600);
+    ctx.save(); ctx.translate(790, SUELO - 8); ctx.scale(1, .05);
+    const so = ctx.createRadialGradient(0, 0, 120, 0, 0, 720); so.addColorStop(0, "#000000f2"); so.addColorStop(.75, "#000000c7"); so.addColorStop(1, "#00000000");
+    ctx.fillStyle = so; ctx.fillRect(-760, -760, 1520, 1520); ctx.restore();
+    // Tolva: gira en la bisagra trasera
+    const g = (1 - c.alza) * 39 * Math.PI / 180, e = mezcla(.93, 1, c.alza), co = Math.cos(g) * e, si = Math.sin(g) * e;
+    const giro = (x, y) => [EJE[0] + co * (x - EJE[0]) - si * (y - EJE[1]), EJE[1] + si * (x - EJE[0]) + co * (y - EJE[1])];
+    const [ox, oy] = giro(80, 220); mundo(co, si, -si, co, ox, oy); ctx.drawImage(tolva, 0, 0, 720, 680);
+    // Pistón telescópico: los tramos salen uno de otro
+    const [tx, ty] = giro(...ANCLA), L = Math.hypot(PIE[0] - tx, PIE[1] - ty), ux = (PIE[0] - tx) / L, uy = (PIE[1] - ty) / L;
+    const pieL = Math.min(LARGO[4], L * .8), f = (L - pieL) / 438; let pos = 0;
+    for (let i = 0; i < 5; i++) {
+      const v = i < 4 ? LARGO[i] * f : pieL, w = ANCHO[i], q = Math.min(1, v / LARGO[i]);
+      mundo(-uy, ux, ux, uy, tx + ux * pos + uy * w / 2, ty + uy * pos - ux * w / 2);
+      if (q > .02) ctx.drawImage(piston, 56 * i + .5, 0, 55, 340 * q, 0, 0, w, v + (i === 4 ? 30 : .6));
+      pos += v;
+    }
+    // Camión
+    mundo(); ctx.drawImage(base, 190, 600, 1250, 390);
+    // Luces: faro y circulina encendida durante el auxilio
+    ctx.globalCompositeOperation = "lighter";
+    const luz = (x, y, r, col) => { const l = ctx.createRadialGradient(x, y, 0, x, y, r); l.addColorStop(0, col); l.addColorStop(1, "#00000000"); ctx.fillStyle = l; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); };
+    luz(1380, 866, 90, "#ffe9c070");
+    const pulso = limite((p - .84) / .05) * (quieto ? .6 : .35 + .65 * Math.max(0, Math.sin(performance.now() / 170)) ** 2);
+    if (pulso > 0) { luz(1333, 614, 46, `rgba(255,176,60,${pulso})`); luz(1333, 614, 260, `rgba(255,120,20,${pulso * .42})`); }
+    ctx.globalCompositeOperation = "source-over";
+    // Textos
+    cuadro.style.setProperty("--velo", c.velo.toFixed(3));
+    const s = limite((p - .03) / .1); gig.style.opacity = 1 - s; gig.style.transform = `translateY(${-s * 12}vh)`;
+    lema.style.opacity = 1 - limite((p - .02) / .06); lema.style.visibility = p > .08 ? "hidden" : "visible";
+    pasos.forEach((el, i) => {
+      const [a, b] = TRAMOS[i], o = Math.min(limite((p - a) / .03), limite((b - p) / .03));
+      el.style.opacity = o; el.style.visibility = o > .02 ? "visible" : "hidden";
+      el.style.setProperty("translate", `0 ${(p < (a + b) / 2 ? 1 : -1) * (1 - suave(o)) * 46}px`);
+    });
+  };
+  let antes = 0;
+  const cuadroACuadro = tiempo => {
+    const dt = Math.min(200, tiempo - antes); antes = tiempo;
+    if (visible && base.complete && tolva.complete && piston.complete && base.naturalWidth) {
+      meta = limite(-escena.getBoundingClientRect().top / (escena.offsetHeight - al));
+      const previo = ahora; ahora = ahora < 0 || quieto ? meta : Math.abs(meta - ahora) < .0002 ? meta : mezcla(ahora, meta, 1 - Math.exp(-dt / 130));
+      if (ahora !== previo || ahora > .84) dibujar(ahora);
+    }
+    requestAnimationFrame(cuadroACuadro);
+  };
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(escena);
+  let anchoPrevio = 0; const ajustar = () => { if (innerWidth !== anchoPrevio || cuadro.clientHeight !== al) { anchoPrevio = innerWidth; medir(); } };
+  addEventListener("resize", ajustar); ajustar(); requestAnimationFrame(cuadroACuadro);
+
+  // Enlaces internos: los servicios y el auxilio viven dentro de la escena
+  const ir = (d, ya) => { const dentro = { "#inicio": 0, "#servicios": .24, "#auxilio": .96 }[d], y = dentro === undefined ? $(d)?.getBoundingClientRect().top + scrollY : escena.offsetTop + dentro * (escena.offsetHeight - al); if (!isNaN(y)) scrollTo({ top: y, behavior: quieto || ya ? "auto" : "smooth" }); };
+  addEventListener("click", e => { const a = e.target.closest?.('a[href^="#"]'); if (a) { e.preventDefault(); history.replaceState(null, "", a.hash); ir(a.hash); } });
+  if (location.hash) { history.scrollRestoration = "manual"; ir(location.hash, true); addEventListener("load", () => ir(location.hash, true)); }
+
   // Video: vertical u horizontal. No se descarga con ahorro de datos ni movimiento reducido.
   const v = $("#video"), p = $("#pausa"), vertical = matchMedia("(max-aspect-ratio: 4/5)");
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
   const pintar = () => {
     p.innerHTML = v.paused ? '<svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 1l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 1h4v14H3zM9 1h4v14H9z"/></svg>';
     p.setAttribute("aria-label", v.paused ? "Reproducir video" : "Pausar video");
   };
   let pausado = false;
   const cargar = () => { v.classList.remove("lista"); v.src = vertical.matches ? "media/portada-vertical.mp4" : "media/portada.mp4"; if (!pausado) v.play().catch(() => {}); };
-  if (!quieto) {
+  if (!quieto && !navigator.connection?.saveData) {
     v.muted = true;
     v.addEventListener("playing", () => { v.classList.add("lista"); p.hidden = false; });
     v.addEventListener("play", pintar); v.addEventListener("pause", pintar);
     p.onclick = () => { pausado = !v.paused; pausado ? v.pause() : v.play(); };
-    vertical.addEventListener("change", cargar);
-    document.readyState === "complete" ? cargar() : addEventListener("load", cargar);
-    new IntersectionObserver(([e]) => { if (!v.src || pausado) return; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(v);
+    vertical.addEventListener("change", () => v.src && cargar());
+    new IntersectionObserver(([e]) => { if (pausado) return; if (!e.isIntersecting) return v.pause(); v.src ? v.play().catch(() => {}) : cargar(); }, { rootMargin: "300px" }).observe(v);
   }
-
-  // Menú blanco al bajar. El botón flotante se oculta donde ya hay otro botón de WhatsApp.
-  const menu = $("#menu"), flota = $("#flota"), tapa = new Set();
-  const alBajar = () => menu.classList.toggle("lleno", scrollY > innerHeight * .12);
-  addEventListener("scroll", alBajar, { passive: true }); alBajar();
-  const ojo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? tapa.add(e.target) : tapa.delete(e.target)); flota.classList.toggle("ver", !tapa.size); }, { rootMargin: "0px 0px -60px 0px" });
-  [".portada", "#auxilio", ".ficha", ".franja", "#pie"].forEach(s => ojo.observe($(s)));
 
   // Mapa: Leaflet se descarga solo al acercarse a la sección
   const crearMapa = () => {
@@ -373,7 +432,7 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
     L.marker([N.lat, N.lng], { title: N.nombre, alt: "Ubicación de " + N.nombre, icon: L.divIcon({ className: "", iconSize: [64, 78], iconAnchor: [32, 78], html: `<div class="pin"><span></span><img src="${N.logo}" alt=""></div>` }) })
       .addTo(m).on("click", () => open($("#gmaps").href, "_blank", "noopener"));
     // En computadora la ficha tapa la izquierda: el pin se corre a la derecha
-    const centrar = () => { m.invalidateSize(); m.setView([N.lat, N.lng], m.getZoom(), { animate: false }); m.panBy(innerWidth > 860 ? [-190, -20] : [0, -10], { animate: false }); };
+    const centrar = () => { m.invalidateSize(); m.setView([N.lat, N.lng], m.getZoom(), { animate: false }); m.panBy(innerWidth > 860 ? [-innerWidth * .22, -20] : [0, -10], { animate: false }); };
     centrar(); let ancho = innerWidth; addEventListener("resize", () => { if (innerWidth !== ancho) { ancho = innerWidth; centrar(); } });
   };
   const vigia = new IntersectionObserver(([e]) => {
