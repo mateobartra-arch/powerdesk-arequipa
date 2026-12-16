@@ -17,8 +17,15 @@ const NEGOCIO = {
   whatsapp: "51916250767",
   telefonoVisible: "916 250 767",
   direccion: "Asoc. de Viv. APTASA Mz. L, Lt. 02",
-  horarioDias: "Sábado a domingo",
-  horarioHoras: "Consulta la hora por WhatsApp",
+  horarioDias: "Lunes a sábado",
+  horarioHoras: "8:00 a. m. a 5:00 p. m.",
+  // El mismo horario para Google (formato 24 horas). Cámbialo junto con el de arriba.
+  horarioGoogle: { dias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], abre: "08:00", cierra: "17:00" },
+  auxilio: {
+    titulo: "Auxilio mecánico 24/7",
+    texto: "¿Tu equipo se quedó parado? Llámanos a cualquier hora, todos los días.",
+    mensaje: "Hola Powerdesk, necesito auxilio mecánico. Estoy en: "
+  },
   lat: -16.349224,
   lng: -71.583772,
   logo: "media/logo-simbolo.png",
@@ -54,7 +61,7 @@ const NEGOCIO = {
    Mapa:       Leaflet y OpenStreetMap */
 </script>
 <title>Powerdesk Arequipa | Sistemas hidráulicos para maquinaria pesada</title>
-<meta name="description" content="Taller de sistemas hidráulicos en Arequipa: cilindros, mangueras, bombas y válvulas. Cotiza por WhatsApp al 916 250 767 o visita el local.">
+<meta name="description" content="Taller de sistemas hidráulicos en Arequipa: cilindros, mangueras, bombas y válvulas. Auxilio mecánico 24/7. Cotiza por WhatsApp al 916 250 767 o visita el local.">
 <meta name="theme-color" content="#101113">
 <meta name="geo.region" content="PE-ARE">
 <meta name="geo.placename" content="Arequipa">
@@ -66,7 +73,7 @@ const NEGOCIO = {
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
 <meta property="og:title" content="Powerdesk Arequipa">
-<meta property="og:description" content="Sistemas hidráulicos para maquinaria pesada. Cotiza por WhatsApp.">
+<meta property="og:description" content="Sistemas hidráulicos para maquinaria pesada y auxilio mecánico 24/7. Cotiza por WhatsApp.">
 <meta property="og:image" content="https://powerdesk.bmj.com.pe/media/vista-previa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -131,6 +138,12 @@ section{padding:var(--aire) var(--lado) 0;scroll-margin-top:calc(44px - var(--ai
 .cotiza svg{width:18px;height:18px}
 @media (hover:hover) and (min-width:861px){.paneles .panel:hover,.paneles .panel:focus-visible{flex-grow:2.1}}
 
+.urgente{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.urgente:hover{text-decoration-thickness:2px}
+.portada .urgente{display:inline-block;margin-top:10px}
+.auxilio{padding-top:10px;scroll-margin-top:72px}
+.auxilio>div{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px;padding:clamp(28px,4vw,60px);border-radius:var(--r);background:var(--tinta);color:#fff}
+.auxilio h2{font-size:clamp(38px,5vw,76px)}.auxilio p{margin-top:16px;font-size:19px;line-height:1.4;max-width:40ch}
+.btn.linea{box-shadow:inset 0 0 0 1px #ffffff66}
 .secundarios{padding-top:clamp(64px,8vw,112px)}
 .secundarios h2{font-size:clamp(32px,3.8vw,56px)}
 .tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
@@ -187,7 +200,7 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
 }
 @media (max-width:520px){
   .marca{font-size:17px}.marca .ciudad{display:none}
-  .portada .btn{flex:1 1 100%}
+  .portada .btn{flex:1 1 100%}.auxilio .acciones{width:100%}.auxilio .btn{flex:1 1 130px;padding:0 14px}
   .menu nav{font-size:15px;gap:16px}
 }
 @media (max-height:560px) and (orientation:landscape){h1{font-size:15vh}.portada{min-height:340px}.portada p{margin:12px 0 16px}}
@@ -213,7 +226,7 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
   <button class="pausa" id="pausa" type="button" aria-label="Pausar video" hidden></button>
   <div class="texto">
     <h1 data-t="frase">Tu hidráulica, en marcha</h1>
-    <p><span data-t="rubro">Sistemas hidráulicos para maquinaria pesada</span> en <span data-t="ciudad">Arequipa</span></p>
+    <p><span data-t="rubro">Sistemas hidráulicos para maquinaria pesada</span> en <span data-t="ciudad">Arequipa</span><br><a class="urgente" href="#auxilio" data-aux>Auxilio mecánico 24/7</a></p>
     <div class="acciones">
       <a class="btn claro" data-wa target="_blank" rel="noopener" href="https://wa.me/51916250767"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
       <a class="btn vidrio" href="#ubicacion">Cómo llegar</a>
@@ -224,6 +237,16 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
 <section id="servicios">
   <h2 class="titulo">¿Qué necesitas reparar?</h2>
   <div class="paneles sobre-foto" id="paneles"></div>
+</section>
+
+<section class="auxilio" id="auxilio">
+  <div class="sobre-foto">
+    <div><h2 data-aux>Auxilio mecánico 24/7</h2><p id="aux-p"></p></div>
+    <div class="acciones">
+      <a class="btn claro" data-tel href="tel:+51916250767">Llamar ahora</a>
+      <a class="btn linea" id="aux-wa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+    </div>
+  </div>
 </section>
 
 <section class="secundarios" aria-labelledby="t2">
@@ -239,6 +262,7 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
       <dl>
         <dt>Dirección</dt><dd><span data-t="direccion"></span><br><span data-t="ciudad"></span></dd>
         <dt>Horario</dt><dd><span data-t="horarioDias"></span><br><span data-t="horarioHoras"></span></dd>
+        <dt>Fuera de horario</dt><dd><a class="urgente" data-tel data-aux href="tel:+51916250767">Auxilio mecánico 24/7</a></dd>
       </dl>
       <div class="acciones">
         <a class="btn" id="gmaps" target="_blank" rel="noopener">Google Maps</a>
@@ -261,7 +285,7 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
   <a class="numero" data-wa data-t="telefonoVisible" target="_blank" rel="noopener" href="https://wa.me/51916250767">916 250 767</a>
   <div class="pie">
     <div><a class="marca" href="#inicio"><img data-logo src="media/logo-simbolo.png" alt="" width="44" height="44" loading="lazy"><span data-t="nombre">Powerdesk Arequipa</span></a></div>
-    <nav aria-label="Pie de página"><a id="llamar" href="tel:+51916250767">Llamar</a><a href="#servicios">Servicios</a><a href="#ubicacion">Ubicación</a></nav>
+    <nav aria-label="Pie de página"><a data-tel href="tel:+51916250767">Llamar</a><a href="#servicios">Servicios</a><a href="#ubicacion">Ubicación</a></nav>
   </div>
 </footer>
 
@@ -277,7 +301,10 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
   $$("[data-t]").forEach(e => e.textContent = N[e.dataset.t]);
   $$("[data-wa]").forEach(e => e.href = wa(N.mensajeGeneral));
   $$("[data-logo]").forEach(e => e.src = N.logo);
-  $("#llamar").href = "tel:+" + N.whatsapp;
+  $$("[data-tel]").forEach(e => e.href = "tel:+" + N.whatsapp);
+  $$("[data-aux]").forEach(e => e.textContent = N.auxilio.titulo);
+  $("#aux-p").textContent = N.auxilio.texto;
+  $("#aux-wa").href = wa(N.auxilio.mensaje);
   $("#gmaps").href = `https://www.google.com/maps/dir/?api=1&destination=${N.lat},${N.lng}`;
   $("#waze").href = `https://waze.com/ul?ll=${N.lat},${N.lng}&navigate=yes`;
   $("#inv-t").textContent = N.invitacion.titulo;
@@ -297,7 +324,8 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
     telephone: "+" + N.whatsapp, image: new URL("media/vista-previa.jpg", location.href).href,
     address: { "@type": "PostalAddress", addressLocality: N.ciudad, addressCountry: "PE", ...(listo(N.direccion) && { streetAddress: N.direccion }) },
     geo: { "@type": "GeoCoordinates", latitude: N.lat, longitude: N.lng },
-    makesOffer: [...N.serviciosPrincipales, ...N.serviciosSecundarios].map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.nombre } })) };
+    openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: N.horarioGoogle.dias, opens: N.horarioGoogle.abre, closes: N.horarioGoogle.cierra },
+    makesOffer: [...N.serviciosPrincipales, ...N.serviciosSecundarios, { nombre: N.auxilio.titulo }].map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.nombre } })) };
   const j = document.createElement("script"); j.type = "application/ld+json"; j.textContent = JSON.stringify(ld); document.head.append(j);
 
   // Video: vertical u horizontal. No se descarga con ahorro de datos ni movimiento reducido.
@@ -324,7 +352,7 @@ footer{background:var(--tinta);color:#fff;padding:clamp(64px,8vw,120px) var(--la
   const alBajar = () => menu.classList.toggle("lleno", scrollY > innerHeight * .12);
   addEventListener("scroll", alBajar, { passive: true }); alBajar();
   const ojo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? tapa.add(e.target) : tapa.delete(e.target)); flota.classList.toggle("ver", !tapa.size); }, { rootMargin: "0px 0px -60px 0px" });
-  [".portada", ".ficha", ".franja", "#pie"].forEach(s => ojo.observe($(s)));
+  [".portada", "#auxilio", ".ficha", ".franja", "#pie"].forEach(s => ojo.observe($(s)));
 
   // Mapa: Leaflet se descarga solo al acercarse a la sección
   const crearMapa = () => {
