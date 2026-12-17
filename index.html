@@ -32,10 +32,10 @@ const NEGOCIO = {
   logoMarca: "media/logo-marca.png",    // menú y pie de página
   mensajeGeneral: "Hola Powerdesk, quiero cotizar un servicio.",
   serviciosPrincipales: [
-    { nombre: "Sistemas hidráulicos", detalle: "La fuerza que mueve tu equipo.",  mensaje: "Hola Powerdesk, necesito revisar un sistema hidráulico." },
-    { nombre: "Cilindros hidráulicos", detalle: "El pistón que levanta toda la carga.", mensaje: "Hola Powerdesk, quiero cotizar un trabajo en un cilindro hidráulico." },
-    { nombre: "Mangueras y conexiones", detalle: "Por aquí pasa toda la presión.", mensaje: "Hola Powerdesk, necesito mangueras o conexiones hidráulicas." },
-    { nombre: "Bombas y válvulas", detalle: "El corazón del sistema.",    mensaje: "Hola Powerdesk, quiero consultar por una bomba o válvula hidráulica." }
+    { nombre: "Sistemas hidráulicos", foto: "media/sistemas.webp", detalle: "La fuerza que mueve tu equipo.",  mensaje: "Hola Powerdesk, necesito revisar un sistema hidráulico." },
+    { nombre: "Cilindros hidráulicos", foto: "media/cilindros.webp", detalle: "El pistón que levanta toda la carga.", mensaje: "Hola Powerdesk, quiero cotizar un trabajo en un cilindro hidráulico." },
+    { nombre: "Mangueras y conexiones", foto: "media/mangueras.webp", detalle: "Por aquí pasa toda la presión.", mensaje: "Hola Powerdesk, necesito mangueras o conexiones hidráulicas." },
+    { nombre: "Bombas y válvulas", foto: "media/bombas.webp", detalle: "El corazón del sistema.",    mensaje: "Hola Powerdesk, quiero consultar por una bomba o válvula hidráulica." }
   ],
   serviciosSecundarios: [
     { nombre: "Maquinaria pesada",   foto: "media/maquinaria.webp", mensaje: "Hola Powerdesk, quiero consultar por un equipo de maquinaria pesada." },
@@ -56,6 +56,10 @@ const NEGOCIO = {
                (recortada, girada y pintada de gris; la imagen resultante se comparte con la misma licencia.
                El crédito visible del pie de página es obligatorio: no borrarlo)
    Video:      Özgür Sürmeli   https://www.pexels.com/video/construction-trucks-in-barren-landscape-33961069/
+   Sistemas:   Tatiana Zhukova https://unsplash.com/photos/E3mqhLHvfP8
+   Cilindros:  David Birozy    https://unsplash.com/photos/sWGevRzzsuU
+   Mangueras:  Justus Menke    https://unsplash.com/photos/4Clam_475mk
+   Bombas:     David Birozy    https://unsplash.com/photos/8IbaIKwE5vk
    Maquinaria: Troy Mortier    https://unsplash.com/photos/OGd9cHl0yXs
    Torno:      mick henson     https://unsplash.com/photos/LeMks09eu4U
    Soldadura:  Morteza Mohammadi https://unsplash.com/photos/ZkvJnta6bAI
@@ -63,7 +67,7 @@ const NEGOCIO = {
 </script>
 <title>Powerdesk Arequipa | Sistemas hidráulicos para maquinaria pesada</title>
 <meta name="description" content="Taller de sistemas hidráulicos en Arequipa: cilindros, mangueras, bombas y válvulas. Auxilio mecánico 24/7. Cotiza por WhatsApp al 916 250 767 o visita el local.">
-<meta name="theme-color" content="#101113">
+<meta name="theme-color" content="#ffffff">
 <meta name="geo.region" content="PE-ARE">
 <meta name="geo.placename" content="Arequipa">
 <meta name="geo.position" content="-16.349224;-71.583772">
@@ -86,145 +90,323 @@ const NEGOCIO = {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&display=swap">
 <style>
-:root{--negro:#0a0a0b;--gris:#a8a6a3;--pin:#e10f17;--r:12px;--lado:clamp(20px,4vw,64px);--curva:cubic-bezier(.2,.7,.2,1);--titular:Anton,Impact,"Arial Narrow",sans-serif}
+:root{--tinta:#141518;--gris:#5b5e65;--claro:#f3f2ef;--linea:#e3e1dd;--rojo:#d9120f;--rojo2:#b30e0b;--r:12px;--cab:78px;--lado:clamp(20px,4vw,56px);--ancho:1200px;--izq:max(var(--lado),calc((100% - var(--ancho))/2));--titular:Anton,Impact,"Arial Narrow",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0}
-html{-webkit-text-size-adjust:100%;background:var(--negro)}
-body{font:400 17px/1.5 Archivo,system-ui,sans-serif;color:#fff;background:var(--negro);-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--cab)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font:400 17px/1.6 Archivo,system-ui,sans-serif;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased}
 img,video{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:var(--r)}
-h1,h2,h3{font-family:var(--titular);font-weight:400;text-transform:uppercase;line-height:1.16;letter-spacing:-.005em;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+ul{list-style:none;padding:0}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--titular);font-weight:400;text-transform:uppercase;line-height:1.08;letter-spacing:.005em;text-wrap:balance}
 .saltar{position:fixed;left:12px;top:-80px;z-index:60;background:#fff;color:#000;padding:12px 18px;border-radius:99px}.saltar:focus{top:12px}
+.contenedor{width:min(var(--ancho),100% - 2*var(--lado));margin-inline:auto}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;font-weight:600;background:#fff;color:#0a0a0b;transition:background .25s,color .25s}
-.btn:hover{background:#d9d7d4}.btn svg{width:20px;height:20px;flex:none}
-.btn.linea{background:#0a0a0b59;color:#fff;box-shadow:inset 0 0 0 1px #fff}.btn.linea:hover{background:#fff;color:#0a0a0b}
-.acciones{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:600;background:var(--rojo);color:#fff;transition:background .2s,color .2s,box-shadow .2s}
+.btn:hover{background:var(--rojo2)}.btn svg{width:20px;height:20px;flex:none}
+.btn.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.linea:hover{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #fff}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
 
-/* Barra inferior */
-.barra{position:fixed;z-index:50;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px}
-.barra a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 19px;border-radius:99px;font-weight:500;font-size:16px;white-space:nowrap;background:#0a0a0b8c;box-shadow:inset 0 0 0 1px #ffffffd9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .25s,color .25s}
-.barra a:hover{background:#fff;color:#0a0a0b}.barra svg{width:18px;height:18px}
-.barra .logo,.barra .logo:hover{width:112px;height:80px;padding:8px 10px;border-radius:16px;background:#fff;box-shadow:0 8px 30px #0008}
-.barra .logo img{object-fit:contain}
+/* Cabecera */
+.cabecera{position:fixed;inset:0 0 auto;z-index:50;height:var(--cab);background:#fff;box-shadow:0 1px 0 var(--linea),0 10px 30px #0000000f}
+.cabecera .contenedor{height:100%;display:flex;align-items:center;gap:28px}
+.marca{width:100px;height:68px;flex:none}.marca img{object-fit:contain}
+#menu{display:flex;gap:28px;margin-left:auto;font-size:15.5px;font-weight:500}
+#menu a{position:relative;padding:6px 0;color:#2b2d31}
+#menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rojo);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+#menu a:hover::after,#menu a[aria-current]::after{transform:scaleX(1)}
+#menu a[aria-current]{color:var(--tinta)}
+.llamar{align-self:flex-start;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;height:calc(var(--cab) + 10px);padding:0 22px;border-radius:0 0 10px 10px;background:var(--rojo);color:#fff;line-height:1.1;box-shadow:0 10px 24px #d9120f40;transition:background .2s}
+.llamar:hover{background:var(--rojo2)}
+.llamar small{font-size:13px;font-weight:500;opacity:.92}.llamar strong{font-size:21px;font-weight:600;white-space:nowrap}.llamar svg{display:none}
+.hamb{display:none}
 
 /* Escena del camión */
-.escena{position:relative;height:720vh;height:720svh}
-.cuadro{position:sticky;top:0;height:100vh;height:100svh;min-height:500px;overflow:hidden;background:linear-gradient(#0d0d0f,#1d1b1a 38%,#4a423a 74%,#2c2621 79%,#0d0c0b)}
+.escena{position:relative;height:620vh;height:620svh;margin-top:var(--cab)}
+.cuadro{position:sticky;top:var(--cab);height:calc(100vh - var(--cab));height:calc(100svh - var(--cab));min-height:480px;overflow:hidden;color:#fff;background:linear-gradient(#0d0d0f,#1d1b1a 38%,#4a423a 74%,#2c2621 79%,#0d0c0b)}
 .cuadro::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 60% 72%,#8d7a6566,transparent)}
 .cuadro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .velo{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:var(--velo,0);background:linear-gradient(90deg,#0a0a0bf2 8%,#0a0a0bb8 38%,transparent 66%)}
-.cuadro::after{content:"";position:absolute;z-index:3;inset:auto 0 0;height:24%;background:linear-gradient(transparent,#0a0a0bd9);pointer-events:none}
-.gigante{position:absolute;z-index:1;left:0;right:0;top:clamp(20px,3.4vh,44px);text-align:center;font-family:var(--titular);font-size:min(22.3vw,62vh);line-height:1.04;text-transform:uppercase;white-space:nowrap;will-change:transform,opacity}
-.lema{position:absolute;z-index:4;left:var(--lado);right:var(--lado);bottom:124px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.lema p{font-size:clamp(18px,1.5vw,23px);line-height:1.3;max-width:24ch;font-weight:500}
-.paso{position:absolute;z-index:4;left:var(--lado);top:50%;width:min(46vw,760px);transform:translateY(-54%);visibility:hidden;opacity:0}
-.paso h2{font-size:clamp(64px,8.6vw,164px)}
-.paso p{margin:20px 0 26px;font-size:clamp(19px,1.6vw,25px);line-height:1.3;max-width:30ch}
-.paso.auxilio{left:auto;right:var(--lado);top:6vh;width:43vw;transform:none}
-.paso.auxilio h2{font-size:min(6.4vw,13vh)}.paso.auxilio p{margin:10px 0 20px;max-width:44ch}
+.cuadro::after{content:"";position:absolute;z-index:3;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#0a0a0bcc);pointer-events:none}
+.lema{position:absolute;z-index:4;left:var(--izq);top:50%;width:min(42vw,600px);transform:translateY(-50%)}
+.lema .ante{font-size:clamp(20px,1.8vw,27px);font-weight:500;color:#e6e3df}
+.lema h1{font-size:clamp(58px,6.6vw,112px);margin:2px 0 14px}
+.lema .apoyo{font-size:19px;max-width:32ch;color:#d9d6d1}
+.lema .acciones{margin-top:26px}
+.paso{position:absolute;z-index:4;left:var(--izq);top:50%;width:min(46vw,720px);transform:translateY(-54%);visibility:hidden;opacity:0}
+.paso h2{font-size:clamp(60px,7.6vw,140px)}
+.paso p{margin:18px 0 24px;font-size:clamp(19px,1.6vw,24px);line-height:1.3;max-width:30ch}
+.paso.auxilio{left:auto;right:var(--izq);top:6%;width:43vw;transform:none}
+.paso.auxilio h2{font-size:min(6vw,12vh)}.paso.auxilio p{margin:10px 0 20px;max-width:44ch}
 
-/* Pantalla partida */
-.partida{display:flex;height:100vh;height:100svh;min-height:560px;overflow:hidden}
-.mitad{position:relative;flex:1;min-width:0;overflow:hidden;transition:flex-grow .8s var(--curva)}
-.mitad img{position:absolute;inset:0;filter:saturate(.8) brightness(.78);transition:filter .6s}
-.mitad::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0b73,transparent 40%,#0a0a0bd9)}
-.mitad div{position:absolute;z-index:1;top:clamp(28px,5vh,56px);left:clamp(18px,2.2vw,36px);right:12px}
-.mitad h3{font-size:clamp(44px,6vw,116px)}
-.cotiza{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:42px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px #fff;font-weight:500}
-.cotiza svg{width:18px;height:18px}
-.mitad:hover .cotiza{background:#fff;color:#0a0a0b}
-@media (hover:hover) and (min-width:861px){.mitad:hover,.mitad:focus-visible{flex-grow:1.7}.mitad:hover img{filter:none}}
+/* Secciones claras */
+.seccion{padding:clamp(64px,9vw,112px) 0}
+.titulo{font-size:clamp(46px,5.2vw,78px)}
+.sub{font-size:clamp(19px,1.6vw,23px);font-weight:600;line-height:1.35;margin:8px 0 22px}
+.gris{color:var(--gris)}
+.nosotros{background:var(--claro)}
+.nosotros .contenedor{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,88px);align-items:center}
+.nosotros .texto p:not(.sub){color:#3b3e44;max-width:58ch}.nosotros .texto p+p{margin-top:14px}
+.caja{position:relative;isolation:isolate;min-height:500px;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 36px;color:#fff;background:#141518}
+.caja img{position:absolute;inset:0;z-index:-2}
+.caja::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#14151833,#141518e6 70%)}
+.caja::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--rojo)}
+.caja .grande{font-family:var(--titular);text-transform:uppercase;font-size:clamp(50px,4.8vw,76px);line-height:1;text-wrap:balance}
+.caja p+p{margin-top:14px;color:#dad7d2;max-width:30ch}
+.porque{grid-column:1/-1;margin-top:clamp(8px,2vw,24px)}
+.porque h2{font-size:clamp(34px,3.4vw,48px);margin-bottom:22px}
+.porque ul{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.porque li{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:28px 26px}
+.porque svg{width:42px;height:42px;color:var(--rojo);margin-bottom:16px}
+.porque h3{font-size:27px;margin-bottom:6px}
+.porque p{color:var(--gris);font-size:16px}
+
+.cabeza{text-align:center;max-width:680px;margin:0 auto clamp(32px,4vw,48px)}
+.cabeza p{margin-top:10px;font-size:18px}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rejilla.tres{grid-template-columns:repeat(3,1fr)}
+.tarjeta{position:relative;isolation:isolate;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:24px;color:#fff;background:#141518}
+.tres .tarjeta{aspect-ratio:4/3}
+.tarjeta img{position:absolute;inset:0;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tarjeta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 30%,#000000d4)}
+.tarjeta h3{font-size:clamp(28px,2.4vw,36px)}
+.tarjeta p{font-size:15.5px;color:#e2dfda;margin:4px 0 16px}
+.tarjeta p:empty{margin:0 0 14px}
+.mini{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:99px;background:var(--rojo);font-weight:600;font-size:15px;transition:background .2s}.mini svg{width:17px;height:17px}
+.tarjeta:hover img{transform:scale(1.05)}.tarjeta:hover .mini{background:var(--rojo2)}
+.mas{text-align:center;font-size:clamp(32px,3vw,44px);margin:clamp(48px,6vw,72px) 0 22px}
+
+.auxilio{position:relative;background:#141518;color:#fff;overflow:hidden}
+.auxilio::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--rojo)}
+.auxilio .contenedor{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.auxilio h2{font-size:clamp(54px,6.4vw,104px)}
+.auxilio p{margin:16px 0 28px;font-size:clamp(18px,1.5vw,21px);color:#d3d0cb;max-width:40ch}
+.auxilio .numero{justify-self:end;text-align:right}
+.auxilio .numero span{display:block;color:#a9a6a1;font-size:17px}
+.auxilio .numero a{font-family:var(--titular);font-size:clamp(56px,6.4vw,104px);line-height:1.05;white-space:nowrap}
+.auxilio .numero a:hover{color:#ffd9d8}
+
+.contacto{background:var(--claro)}
+.contacto .contenedor{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,80px);align-items:start}
+.datos{margin-top:28px;display:grid;gap:20px}
+.dato{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center}
+.dato svg{width:48px;height:48px;padding:12px;border-radius:50%;background:#fff;color:var(--rojo);border:1px solid var(--linea)}
+.dato small{display:block;color:var(--gris);font-size:14.5px}
+.dato strong,.dato a{font-weight:600;font-size:18.5px;line-height:1.35}
+.dato a:hover{color:var(--rojo)}
+.formulario{background:#fff;border-radius:var(--r);padding:clamp(26px,3vw,40px);box-shadow:0 1px 0 var(--linea),0 20px 50px #0000000f}
+.formulario h3{font-size:clamp(34px,3vw,44px)}
+.formulario>p{color:var(--gris);margin:4px 0 22px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campo{display:grid;gap:6px}.campo.todo{grid-column:1/-1}
+.campo label{font-size:14.5px;font-weight:600}
+.campo input,.campo select,.campo textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #d3d0cb;border-radius:8px;background:#fff;font-size:16px}
+.campo textarea{min-height:120px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--rojo);box-shadow:0 0 0 3px #d9120f26}
+.formulario .btn{width:100%;margin-top:22px}
+.formulario small{display:block;margin-top:10px;color:var(--gris);font-size:14px;text-align:center}
 
 /* Ubicación */
-.lugar{position:relative;height:100vh;height:100svh;min-height:680px;background:#151515}
-#mapa{position:absolute;inset:0;background:#151515;z-index:0;isolation:isolate}
-#mapa .leaflet-tile-pane{filter:invert(1) grayscale(1) contrast(.9) brightness(.78)}
-#mapa .leaflet-control-attribution{font:12px Archivo,sans-serif;background:#0a0a0bb3;color:#cfcdca}#mapa .leaflet-control-attribution a{color:#fff}
-#mapa .leaflet-control-zoom a{background:#0a0a0b;color:#fff;border-color:#444}
-.lugar::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0a0a0bf2 12%,#0a0a0b99 40%,transparent 62%)}
-.ficha{position:absolute;z-index:2;left:var(--lado);top:50%;transform:translateY(-54%);width:min(520px,calc(100% - 2*var(--lado)))}
-.ficha h2{font-size:clamp(64px,8.6vw,150px);margin-bottom:24px}
-.ficha dt{color:var(--gris);font-size:15px}
-.ficha dd{font-size:21px;font-weight:500;line-height:1.3;margin-bottom:16px}
-.urgente{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.urgente:hover{text-decoration-thickness:2px}
-.ficha .acciones{margin-top:24px}
-.ficha output{display:block;font-size:16px;line-height:1.4}.ficha output:not(:empty){margin-top:14px}
+.lugar{position:relative;height:600px}
+#mapa{position:absolute;inset:0;background:#e9e7e3;z-index:0;isolation:isolate}
+#mapa .leaflet-tile-pane{filter:grayscale(.55) contrast(1.02)}
+#mapa .leaflet-control-attribution{font:12px Archivo,sans-serif}
+.ficha{position:absolute;z-index:2;left:var(--izq);top:50%;transform:translateY(-50%);width:min(420px,calc(100% - 2*var(--lado)));background:#fff;border-radius:var(--r);padding:34px 32px;box-shadow:0 24px 60px #0000002e}
+.ficha h2{font-size:clamp(40px,3.6vw,54px);margin-bottom:16px}
+.ficha dt{color:var(--gris);font-size:14.5px}
+.ficha dd{font-size:18px;font-weight:600;line-height:1.35;margin-bottom:14px}
+.urgente{color:var(--rojo);text-decoration:underline;text-underline-offset:4px}
+.ficha .acciones{margin-top:20px}.ficha .btn{min-height:46px;padding:0 20px;flex:1 1 auto}
+.ficha .btn.linea{color:var(--tinta)}.ficha .btn.linea:hover{background:var(--tinta);color:#fff;box-shadow:none}
+.ficha output{display:block;font-size:15.5px;line-height:1.4}.ficha output:not(:empty){margin-top:14px}
 .pin{position:relative;width:64px;height:78px}
-.pin::before{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--pin);animation:onda 2.2s ease-out infinite}
-.pin span{position:absolute;inset:0 0 14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pin);box-shadow:0 8px 20px #10111359;width:64px;height:64px}
+.pin::before{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--rojo);animation:onda 2.2s ease-out infinite}
+.pin span{position:absolute;inset:0 0 14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--rojo);box-shadow:0 8px 20px #10111359;width:64px;height:64px}
 .pin img{position:absolute;left:8px;top:8px;width:48px!important;height:48px!important;max-width:none!important;border-radius:50%;background:#fff;object-fit:contain}
 @keyframes onda{from{transform:scale(1);opacity:.7}to{transform:scale(5.5);opacity:0}}
 
-/* Cierre */
-.franja{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+/* Invitación */
+.franja{position:relative;height:82vh;height:82svh;min-height:520px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:#141518}
 .franja .fondo,.franja .fondo *{position:absolute;inset:0;width:100%;height:100%}
-.franja::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0b99,#0a0a0b59 45%,#0a0a0b)}
-.franja .texto{position:relative;z-index:1;padding:0 var(--lado) 60px}
-.franja h2{font-size:clamp(66px,12.4vw,240px)}.franja p{margin:22px auto 28px;font-size:clamp(18px,1.5vw,22px);max-width:42ch}
-.pausa{position:absolute;z-index:3;right:var(--lado);top:28px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px #fff;background:#0a0a0b80}.pausa svg{width:15px;height:15px}
-footer{padding:40px var(--lado) 140px;text-align:center}
-.numero{display:inline-block;font-family:var(--titular);font-size:min(18.4vw,420px);line-height:1.04;white-space:nowrap}
-.numero:hover{color:#cfcdca}
-.pie{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;margin-top:24px;color:var(--gris)}.pie a:hover{color:#fff}
-.credito{margin-top:18px;font-size:13px;color:#85827f}.credito a{text-decoration:underline;text-underline-offset:3px}
+.franja::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0b8c,#0a0a0b66 45%,#0a0a0bcc)}
+.franja .texto{position:relative;z-index:1;padding:0 var(--lado)}
+.franja h2{font-size:clamp(62px,10vw,180px)}.franja p{margin:18px auto 28px;font-size:clamp(18px,1.5vw,22px);max-width:42ch}
+.pausa{position:absolute;z-index:3;right:var(--lado);top:24px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px #fff;background:#0a0a0b80;color:#fff}.pausa svg{width:15px;height:15px}
 
-@media (min-width:1100px){.lema{bottom:28px}}
+/* Pie */
+footer{background:#0f1012;color:#c9c6c1;padding:64px 0 28px;font-size:16px}
+.pie{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.placa{display:block;width:150px;height:104px;background:#fff;border-radius:10px;padding:10px 14px}.placa img{object-fit:contain}
+.pie .frase{margin-top:16px;max-width:26ch}
+.pie h4{color:#fff;font-size:16px;font-weight:600;margin-bottom:12px}
+.pie li+li{margin-top:6px}.pie a:hover{color:#fff}
+.pie .tel{font-family:var(--titular);font-size:34px;color:#fff;line-height:1.1}
+.final{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:48px;padding-top:22px;border-top:1px solid #ffffff1a;font-size:14px;color:#8e8b86}
+.final a{text-decoration:underline;text-underline-offset:3px}
+
+.flotante{position:fixed;right:20px;bottom:max(20px,env(safe-area-inset-bottom));z-index:45;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px #0000004d;transition:transform .2s}
+.flotante:hover{transform:scale(1.06)}.flotante svg{width:32px;height:32px}
+
+@media (max-width:1080px){#menu{gap:20px;font-size:15px}.rejilla{grid-template-columns:repeat(2,1fr)}.pie{grid-template-columns:1fr 1fr}}
+@media (max-width:960px){
+  :root{--cab:66px}
+  .marca{width:84px;height:56px}
+  .hamb{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;border:1px solid var(--linea)}
+  .hamb span,.hamb span::before,.hamb span::after{display:block;width:20px;height:2px;background:var(--tinta);position:relative;transition:transform .2s}
+  .hamb span::before,.hamb span::after{content:"";position:absolute;left:0}.hamb span::before{top:-6px}.hamb span::after{top:6px}
+  .hamb[aria-expanded=true] span{background:transparent}.hamb[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}.hamb[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
+  .cabecera .contenedor{gap:10px}
+  #menu{position:fixed;top:var(--cab);left:0;right:0;flex-direction:column;gap:0;margin:0;padding:6px var(--lado) 18px;background:#fff;box-shadow:0 20px 30px #0000001f;font-size:18px;display:none}
+  #menu.abierto{display:flex}
+  #menu a{padding:14px 0;border-bottom:1px solid var(--linea)}#menu a::after{display:none}
+  .llamar{margin-left:auto;align-self:center;flex-direction:row;gap:8px;height:46px;padding:0 16px;border-radius:99px;box-shadow:none}
+  .llamar small{display:none}.llamar strong{font-size:16px}.llamar svg{display:block;width:18px;height:18px}
+}
 @media (max-width:860px){
   .velo{background:linear-gradient(#0a0a0bf2 12%,#0a0a0ba6 40%,transparent 60%)}
-  .gigante{top:7vh;font-size:21.8vw}
-  .lema{flex-direction:column;align-items:flex-start;gap:16px;top:calc(7vh + 27vw);bottom:auto}
-  .paso,.paso.auxilio{left:var(--lado);right:var(--lado);top:6.5vh;width:auto;transform:none}
-  .paso h2,.paso.auxilio h2{font-size:min(17.3vw,11.6vh)}
+  .lema{left:var(--lado);right:var(--lado);top:5.5vh;width:auto;transform:none}
+  .lema h1{font-size:min(14.4vw,9.6vh)}.lema .apoyo{font-size:17.5px}.lema .acciones{margin-top:18px}
+  .paso,.paso.auxilio{left:var(--lado);right:var(--lado);top:5.5vh;width:auto;transform:none}
+  .paso h2{font-size:min(16.5vw,10.6vh)}
   .paso p{margin:12px 0 16px;font-size:19px}
-  .paso.auxilio h2{font-size:min(14.6vw,11.6vh)}.paso.auxilio .acciones{flex-wrap:nowrap}.paso.auxilio .btn{padding:0 18px;white-space:nowrap}
+  .paso.auxilio h2{font-size:min(14vw,10.6vh)}.paso.auxilio .acciones{flex-wrap:nowrap}.paso.auxilio .btn{padding:0 18px;white-space:nowrap}
   .paso.auxilio p{font-size:18px}
-  .partida{flex-direction:column;height:auto}
-  .mitad{flex:none;height:64vh;height:64svh}
-  .mitad h3{font-size:18vw}
-  .lugar{height:auto;min-height:0;padding-bottom:64px}
-  #mapa{position:relative;inset:auto;height:56vh;height:56svh}
-  .lugar::after{display:none}
-  .ficha{position:relative;left:auto;top:auto;transform:none;width:auto;padding:36px var(--lado) 0}
-  .ficha .acciones .btn{flex:1 1 130px;padding:0 14px}
-  .barra .opcional{display:none}
-  .barra{gap:8px}.barra a{padding:0 15px}
-  .barra .logo,.barra .logo:hover{width:98px;height:70px}
+  .nosotros .contenedor,.auxilio .contenedor,.contacto .contenedor{grid-template-columns:1fr}
+  .caja{min-height:360px}
+  .porque ul{grid-template-columns:1fr}
+  .auxilio .numero{justify-self:start;text-align:left}
+  .lugar{height:auto;background:var(--claro);padding-bottom:var(--lado)}
+  #mapa{position:relative;inset:auto;height:52vh;height:52svh}
+  .ficha{position:relative;left:auto;top:auto;transform:none;width:auto;margin:-48px var(--lado) 0}
 }
-@media (max-width:359px){.barra{gap:6px}.barra a{padding:0 11px;font-size:15px}.barra .logo,.barra .logo:hover{width:84px;height:60px}}
-@media (max-height:560px) and (orientation:landscape){.paso h2,.paso.auxilio h2{font-size:17vh}.paso p{margin:8px 0 12px;font-size:16px}.lema{bottom:96px}.barra .logo,.barra .logo:hover{width:76px;height:54px}}
+@media (max-width:600px){
+  .rejilla,.rejilla.tres{grid-template-columns:1fr}
+  .tarjeta,.tres .tarjeta{aspect-ratio:5/4}
+  .campos{grid-template-columns:1fr}
+  .pie{grid-template-columns:1fr}
+  .flotante{width:56px;height:56px;right:14px}
+}
+@media (max-width:420px){.llamar .num{display:none}.llamar .corto{display:inline!important}}
+@media (max-width:359px){.marca{width:70px;height:50px}.llamar{padding:0 12px}.hamb{width:42px;height:42px}}
+@media (max-height:560px) and (orientation:landscape){.paso h2,.paso.auxilio h2,.lema h1{font-size:15vh}.paso p,.lema .apoyo{margin:8px 0 12px;font-size:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <a class="saltar" href="#servicios">Ir a los servicios</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.100Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.500-1.300-3.400-3-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.500c-.2 0-.4.1-.7.3-.2.3-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.2 1.800 2.800 4.500 3.900 1.700.7 2.300.8 3.100.7.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.500-.3Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.100Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.500-1.300-3.400-3-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.500c-.2 0-.4.1-.7.3-.2.3-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.2 1.800 2.800 4.500 3.900 1.700.7 2.300.8 3.100.7.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.500-.3Z"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5l3.5 2"/></symbol>
+<symbol id="sirena" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 18v-5a6 6 0 0 1 12 0v5M4 18h16v3H4zM12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 9.5h8M8 12.5h5"/></symbol>
+</svg>
 
-<nav class="barra" aria-label="Principal">
-  <a class="opcional" href="#servicios">Servicios</a>
-  <a href="#ubicacion">Ubicación</a>
-  <a class="logo" href="#inicio" aria-label="Powerdesk Arequipa, ir al inicio"><img data-logo src="media/logo-marca.png" alt="" width="496" height="346"></a>
-  <a class="opcional" href="#auxilio">Auxilio 24/7</a>
-  <a data-wa target="_blank" rel="noopener" href="https://wa.me/51916250767"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
-</nav>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="#inicio" aria-label="Powerdesk Arequipa, ir al inicio"><img data-logo src="media/logo-marca.png" alt="" width="496" height="346"></a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#auxilio">Auxilio 24/7</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="llamar" data-tel href="tel:+51916250767"><svg aria-hidden="true"><use href="#tel"/></svg><small>Llámanos</small><strong><span class="num" data-t="telefonoVisible">916 250 767</span><span class="corto" style="display:none">Llamar</span></strong></a>
+    <button class="hamb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
+  </div>
+</header>
 
 <main>
-<section class="escena" id="inicio" aria-label="Servicios hidráulicos">
+<section class="escena" id="inicio" aria-label="Portada">
   <div class="cuadro" id="cuadro">
-    <h1 class="gigante" id="gigante" aria-label="Powerdesk Arequipa">Powerdesk</h1>
     <canvas id="camion" role="img" aria-label="Tractocamión que levanta la tolva con su sistema hidráulico"></canvas>
     <div class="velo"></div>
     <div class="lema" id="lema">
-      <p><span data-t="rubro">Sistemas hidráulicos para maquinaria pesada</span> en <span data-t="ciudad">Arequipa</span></p>
-      <a class="btn" data-wa target="_blank" rel="noopener" href="https://wa.me/51916250767"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
+      <p class="ante">Sistemas hidráulicos para</p>
+      <h1>Maquinaria pesada</h1>
+      <p class="apoyo">Taller en <span data-t="ciudad">Arequipa</span> y auxilio mecánico 24/7.</p>
+      <div class="acciones">
+        <a class="btn" data-wa target="_blank" rel="noopener" href="https://wa.me/51916250767"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
+        <a class="btn linea" href="#servicios">Ver servicios</a>
+      </div>
     </div>
     <div id="pasos"></div>
   </div>
 </section>
 
-<section class="partida" id="partida" aria-label="También en el taller"></section>
+<section class="seccion nosotros" id="nosotros">
+  <div class="contenedor">
+    <div class="texto">
+      <h2 class="titulo">Nosotros</h2>
+      <p class="sub"><span data-t="frase"></span>.</p>
+      <p><span data-t="nombre"></span> es un taller de <span id="rubro-min"></span> en <span data-t="ciudad"></span>.</p>
+      <p id="nos-servicios"></p>
+      <p>Atendemos en el taller de <span id="nos-dias"></span>, de <span data-t="horarioHoras"></span>, y brindamos auxilio mecánico 24/7 cuando tu equipo se queda parado.</p>
+    </div>
+    <div class="caja"><img src="media/cilindros.webp" alt="" loading="lazy"><p class="grande"><span data-t="frase"></span></p><p>Cuéntanos qué le pasa a tu equipo y coordinamos la revisión.</p></div>
+    <div class="porque">
+      <h2>¿Por qué Powerdesk?</h2>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#sirena"/></svg><h3>Auxilio 24/7</h3><p>Llámanos a cualquier hora, todos los días, si tu equipo se queda parado.</p></li>
+        <li><svg aria-hidden="true"><use href="#pin"/></svg><h3>Taller en <span data-t="ciudad"></span></h3><p><span data-t="direccion"></span>. Abierto de <span id="pq-dias"></span>.</p></li>
+        <li><svg aria-hidden="true"><use href="#chat"/></svg><h3>Cotiza por WhatsApp</h3><p>Escríbenos al <span data-t="telefonoVisible"></span> con lo que necesita tu equipo.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="seccion servicios" id="servicios">
+  <div class="contenedor">
+    <div class="cabeza"><h2 class="titulo">Servicios hidráulicos</h2><p class="gris">Elige un servicio y cotízalo por WhatsApp.</p></div>
+    <div class="rejilla" id="principales"></div>
+    <h3 class="mas">Más servicios</h3>
+    <div class="rejilla tres" id="secundarios"></div>
+  </div>
+</section>
+
+<section class="seccion auxilio" id="auxilio">
+  <div class="contenedor">
+    <div>
+      <h2 data-aux>Auxilio mecánico 24/7</h2>
+      <p id="aux-p"></p>
+      <div class="acciones"><a class="btn" data-tel href="tel:+51916250767"><svg aria-hidden="true"><use href="#tel"/></svg>Llamar ahora</a><a class="btn linea" id="aux-wa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar mi ubicación</a></div>
+    </div>
+    <div class="numero"><span>Llama a cualquier hora</span><a data-tel data-t="telefonoVisible" href="tel:+51916250767">916 250 767</a></div>
+  </div>
+</section>
+
+<section class="seccion contacto" id="contacto">
+  <div class="contenedor">
+    <div>
+      <h2 class="titulo">Contáctanos</h2>
+      <p class="sub">Escríbenos y coordinamos la revisión de tu equipo.</p>
+      <div class="datos">
+        <div class="dato"><svg aria-hidden="true"><use href="#tel"/></svg><div><small>Teléfono y WhatsApp</small><a data-tel data-t="telefonoVisible" href="tel:+51916250767">916 250 767</a></div></div>
+        <div class="dato"><svg aria-hidden="true"><use href="#pin"/></svg><div><small>Taller</small><strong><span data-t="direccion"></span>, <span data-t="ciudad"></span></strong></div></div>
+        <div class="dato"><svg aria-hidden="true"><use href="#reloj"/></svg><div><small>Horario</small><strong><span data-t="horarioDias"></span>, <span data-t="horarioHoras"></span></strong></div></div>
+        <div class="dato"><svg aria-hidden="true"><use href="#sirena"/></svg><div><small>Fuera de horario</small><a href="#auxilio" data-aux>Auxilio mecánico 24/7</a></div></div>
+      </div>
+    </div>
+    <form class="formulario" id="formulario">
+      <h3>Escríbenos</h3>
+      <p>Llena tus datos y se abrirá WhatsApp con tu mensaje listo.</p>
+      <div class="campos">
+        <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
+        <div class="campo"><label for="f-servicio">Servicio</label><select id="f-servicio" name="servicio"></select></div>
+        <div class="campo todo"><label for="f-equipo">Equipo</label><input id="f-equipo" name="equipo" placeholder="Ej.: volquete, excavadora, cargador"></div>
+        <div class="campo todo"><label for="f-mensaje">¿Qué le pasa a tu equipo?</label><textarea id="f-mensaje" name="mensaje" required></textarea></div>
+      </div>
+      <button class="btn" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar por WhatsApp</button>
+      <small>Tú decides si lo envías; nada se guarda en esta página.</small>
+    </form>
+  </div>
+</section>
 
 <section class="lugar" id="ubicacion">
   <div id="mapa" role="region" aria-label="Mapa con la ubicación del taller"></div>
@@ -252,10 +434,18 @@ footer{padding:40px var(--lado) 140px;text-align:center}
 </main>
 
 <footer>
-  <a class="numero" data-wa data-t="telefonoVisible" target="_blank" rel="noopener" href="https://wa.me/51916250767">916 250 767</a>
-  <div class="pie"><span data-t="nombre">Powerdesk Arequipa</span><a data-tel href="tel:+51916250767">Llamar</a><a href="#servicios">Servicios</a><a href="#ubicacion">Ubicación</a></div>
-  <p class="credito">Foto de la cabina: <a href="https://commons.wikimedia.org/wiki/File:Scania_S730_3.jpg" target="_blank" rel="noopener">Herranderssvensson</a>, modificada, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a></p>
+  <div class="contenedor">
+    <div class="pie">
+      <div><a class="placa" href="#inicio" aria-label="Ir al inicio"><img data-logo src="media/logo-marca.png" alt="" loading="lazy"></a><p class="frase"><span data-t="rubro"></span> en <span data-t="ciudad"></span>.</p></div>
+      <div><h4>Servicios</h4><ul id="pie-servicios"></ul></div>
+      <div><h4>Contacto</h4><ul><li><a class="tel" data-tel data-t="telefonoVisible" href="tel:+51916250767">916 250 767</a></li><li><a data-wa target="_blank" rel="noopener" href="https://wa.me/51916250767">Escribir por WhatsApp</a></li><li><span data-t="direccion"></span>, <span data-t="ciudad"></span></li></ul></div>
+      <div><h4>Horario</h4><ul><li><span data-t="horarioDias"></span></li><li><span data-t="horarioHoras"></span></li><li><a href="#auxilio" data-aux>Auxilio mecánico 24/7</a></li></ul></div>
+    </div>
+    <div class="final"><span>© <span id="anio">2026</span> <span data-t="nombre">Powerdesk Arequipa</span></span><span>Foto de la cabina: <a href="https://commons.wikimedia.org/wiki/File:Scania_S730_3.jpg" target="_blank" rel="noopener">Herranderssvensson</a>, modificada, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a></span></div>
+  </div>
 </footer>
+
+<a class="flotante" data-wa target="_blank" rel="noopener" href="https://wa.me/51916250767" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script>
 (() => {
@@ -276,12 +466,48 @@ footer{padding:40px var(--lado) 140px;text-align:center}
   $("#inv-b").innerHTML = icono + N.invitacion.boton;
   $("#inv-b").href = wa(N.invitacion.mensaje);
 
+  // Textos armados con los datos
+  const minus = t => t.charAt(0).toLowerCase() + t.slice(1);
+  const lista = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " y " + xs.at(-1) : xs[0];
+  const todos = [...N.serviciosPrincipales, ...N.serviciosSecundarios];
+  $("#rubro-min").textContent = minus(N.rubro);
+  $("#nos-servicios").textContent = "Trabajamos en " + lista(todos.map(s => minus(s.nombre))) + ".";
+  $("#nos-dias").textContent = minus(N.horarioDias);
+  $("#pq-dias").textContent = minus(N.horarioDias) + ", " + N.horarioHoras;
+  $("#aux-p").textContent = N.auxilio.texto;
+  $("#aux-wa").href = wa(N.auxilio.mensaje);
+  $("#anio").textContent = new Date().getFullYear();
+
   // Servicios
-  $("#pasos").innerHTML = N.serviciosPrincipales.map((s, i) =>
-    `<article class="paso"${i ? "" : ' id="paso0"'}><h2>${s.nombre.replace(/ y /, " y\u00a0")}</h2><p>${s.detalle}</p><a class="btn" href="${wa(s.mensaje)}" target="_blank" rel="noopener">${icono}Cotizar</a></article>`).join("") +
+  const tarjeta = s => `<a class="tarjeta" href="${wa(s.mensaje)}" target="_blank" rel="noopener"><img src="${s.foto}" alt="" loading="lazy"><h3>${s.nombre}</h3><p>${s.detalle || ""}</p><span class="mini">${icono}Cotizar</span></a>`;
+  $("#principales").innerHTML = N.serviciosPrincipales.map(tarjeta).join("");
+  $("#secundarios").innerHTML = N.serviciosSecundarios.map(tarjeta).join("");
+  $("#pie-servicios").innerHTML = todos.map(s => `<li><a href="${wa(s.mensaje)}" target="_blank" rel="noopener">${s.nombre}</a></li>`).join("");
+  $("#pasos").innerHTML = N.serviciosPrincipales.map(s =>
+    `<article class="paso"><h2>${s.nombre.replace(/ y /, " y\u00a0")}</h2><p>${s.detalle}</p><a class="btn" href="${wa(s.mensaje)}" target="_blank" rel="noopener">${icono}Cotizar</a></article>`).join("") +
     `<article class="paso auxilio"><h2>${N.auxilio.titulo}</h2><p>${N.auxilio.texto}</p><div class="acciones"><a class="btn" href="tel:+${N.whatsapp}">Llamar ahora</a><a class="btn linea" href="${wa(N.auxilio.mensaje)}" target="_blank" rel="noopener">${icono}WhatsApp</a></div></article>`;
-  $("#partida").innerHTML = N.serviciosSecundarios.map(s =>
-    `<a class="mitad" href="${wa(s.mensaje)}" target="_blank" rel="noopener"><img src="${s.foto}" alt="" loading="lazy"><div><h3>${s.nombre}</h3><span class="cotiza">${icono}Cotizar</span></div></a>`).join("");
+
+  // Formulario: arma el mensaje y abre WhatsApp
+  $("#f-servicio").innerHTML = [...todos.map(s => s.nombre), N.auxilio.titulo, "Otro"].map(n => `<option>${n}</option>`).join("");
+  $("#formulario").onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(e.target), t = k => (f.get(k) || "").trim();
+    const m = [`Hola Powerdesk, soy ${t("nombre")}.`, `Servicio: ${t("servicio")}.`, t("equipo") && `Equipo: ${t("equipo")}.`, t("mensaje")].filter(Boolean).join("\n");
+    open(wa(m), "_blank", "noopener");
+  };
+
+  // Menú del celular y sección activa
+  const hamb = $(".hamb"), menu = $("#menu");
+  const cerrar = () => { menu.classList.remove("abierto"); hamb.setAttribute("aria-expanded", "false"); hamb.setAttribute("aria-label", "Abrir menú"); };
+  hamb.onclick = () => { const ab = menu.classList.toggle("abierto"); hamb.setAttribute("aria-expanded", ab); hamb.setAttribute("aria-label", ab ? "Cerrar menú" : "Abrir menú"); };
+  menu.addEventListener("click", e => e.target.closest("a") && cerrar());
+  addEventListener("keydown", e => e.key === "Escape" && cerrar());
+  const enlaces = [...$$("#menu a")];
+  const espia = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    enlaces.forEach(a => a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  enlaces.forEach(a => { const s = $(a.getAttribute("href")); s && espia.observe(s); });
 
   // Datos para Google. Lo que aún falta no se publica.
   const listo = v => !v.includes("[FALTA");
@@ -299,15 +525,15 @@ footer{padding:40px var(--lado) 140px;text-align:center}
   // Escena: la tolva sube con el desplazamiento.
   // Son tres piezas de una foto real. Medidas en "unidades" de esa foto.
   // ------------------------------------------------------------------
-  const cv = $("#camion"), ctx = cv.getContext("2d"), escena = $("#inicio"), gig = $("#gigante"), lema = $("#lema"), pasos = [...$$(".paso")], cuadro = $("#cuadro");
+  const cv = $("#camion"), ctx = cv.getContext("2d"), escena = $("#inicio"), lema = $("#lema"), pasos = [...$$(".paso")], cuadro = $("#cuadro");
   const foto = src => { const i = new Image(); i.src = src; return i; };
   const tolva = foto("media/camion-tolva.webp?v=2"), base = foto("media/camion-base.webp?v=2"), piston = foto("media/camion-piston.webp");
   const EJE = [218, 834], ANCLA = [734, 250], PIE = [908, 792], LARGO = [78, 119, 120, 121, 120], ANCHO = [7.5, 11.1, 14.1, 17.3, 18.8], SUELO = 972;
   const mezcla = (a, b, t) => a + (b - a) * t, limite = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), suave = t => t * t * (3 - 2 * t);
   // Cada parada: p = avance, alza = tolva (0 a 1), x,y = punto que mira la cámara, v = unidades visibles a lo ancho, ax,ay = dónde queda ese punto, velo
   const ANCHA = [
-    { p: 0,   alza: 0,   x: 850,  y: SUELO, v: 1740, ax: .5,  ay: .84, velo: 0 },
-    { p: .06, alza: 0,   x: 850,  y: SUELO, v: 1740, ax: .5,  ay: .84, velo: 0 },
+    { p: 0,   alza: 0,   x: 850,  y: SUELO, v: 1880, ax: .63, ay: .86, velo: .9 },
+    { p: .06, alza: 0,   x: 850,  y: SUELO, v: 1880, ax: .63, ay: .86, velo: .9 },
     { p: .2,  alza: .2,  x: 700,  y: 800,   v: 1500, ax: .66, ay: .62, velo: .8 },
     { p: .28, alza: .26, x: 700,  y: 800,   v: 1480, ax: .66, ay: .62, velo: .8 },
     { p: .38, alza: .5,  x: 870,  y: 620,   v: 860,  ax: .72, ay: .52, velo: 1 },
@@ -332,10 +558,10 @@ footer{padding:40px var(--lado) 140px;text-align:center}
     { p: .92, alza: 1,   x: 850,  y: SUELO, v: 1400, ax: .5,  ay: .8,  velo: 0 },
     { p: 1,   alza: 1,   x: 850,  y: SUELO, v: 1400, ax: .5,  ay: .8,  velo: 0 }];
   const TRAMOS = [[.12, .31], [.33, .49], [.51, .67], [.69, .84], [.87, 1.2]];
-  let an = 0, al = 0, dpr = 1, meta = 0, ahora = -1, visible = true, cam;
+  let cab = 0, an = 0, al = 0, dpr = 1, meta = 0, ahora = -1, visible = true, cam;
 
   const medir = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2); an = cuadro.clientWidth; al = cuadro.clientHeight;
+    cab = $(".cabecera").offsetHeight; dpr = Math.min(devicePixelRatio || 1, 2); an = cuadro.clientWidth; al = cuadro.clientHeight;
     cv.width = an * dpr; cv.height = al * dpr; cam = an / al < .95 ? ALTA : ANCHA; ahora = -1;
   };
   const camara = p => {
@@ -383,7 +609,6 @@ footer{padding:40px var(--lado) 140px;text-align:center}
     ctx.globalCompositeOperation = "source-over";
     // Textos
     cuadro.style.setProperty("--velo", c.velo.toFixed(3));
-    const s = limite((p - .03) / .1); gig.style.opacity = 1 - s; gig.style.transform = `translateY(${-s * 12}vh)`;
     lema.style.opacity = 1 - limite((p - .02) / .06); lema.style.visibility = p > .08 ? "hidden" : "visible";
     pasos.forEach((el, i) => {
       const [a, b] = TRAMOS[i], o = Math.min(limite((p - a) / .03), limite((b - p) / .03));
@@ -395,7 +620,7 @@ footer{padding:40px var(--lado) 140px;text-align:center}
   const cuadroACuadro = tiempo => {
     const dt = Math.min(200, tiempo - antes); antes = tiempo;
     if (visible && base.complete && tolva.complete && piston.complete && base.naturalWidth) {
-      meta = limite(-escena.getBoundingClientRect().top / (escena.offsetHeight - al));
+      meta = limite((cab - escena.getBoundingClientRect().top) / (escena.offsetHeight - al));
       const previo = ahora; ahora = ahora < 0 || quieto ? meta : Math.abs(meta - ahora) < .0002 ? meta : mezcla(ahora, meta, 1 - Math.exp(-dt / 130));
       if (ahora !== previo || ahora > .84) dibujar(ahora);
     }
@@ -404,11 +629,6 @@ footer{padding:40px var(--lado) 140px;text-align:center}
   new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(escena);
   let anchoPrevio = 0; const ajustar = () => { if (innerWidth !== anchoPrevio || cuadro.clientHeight !== al) { anchoPrevio = innerWidth; medir(); } };
   addEventListener("resize", ajustar); ajustar(); requestAnimationFrame(cuadroACuadro);
-
-  // Enlaces internos: los servicios y el auxilio viven dentro de la escena
-  const ir = (d, ya) => { const dentro = { "#inicio": 0, "#servicios": .24, "#auxilio": .96 }[d], y = dentro === undefined ? $(d)?.getBoundingClientRect().top + scrollY : escena.offsetTop + dentro * (escena.offsetHeight - al); if (!isNaN(y)) scrollTo({ top: y, behavior: quieto || ya ? "auto" : "smooth" }); };
-  addEventListener("click", e => { const a = e.target.closest?.('a[href^="#"]'); if (a) { e.preventDefault(); history.replaceState(null, "", a.hash); ir(a.hash); } });
-  if (location.hash) { history.scrollRestoration = "manual"; ir(location.hash, true); addEventListener("load", () => ir(location.hash, true)); }
 
   // Video: vertical u horizontal. No se descarga con ahorro de datos ni movimiento reducido.
   const v = $("#video"), p = $("#pausa"), vertical = matchMedia("(max-aspect-ratio: 4/5)");
@@ -437,7 +657,7 @@ footer{padding:40px var(--lado) 140px;text-align:center}
     L.marker([N.lat, N.lng], { title: N.nombre, alt: "Ubicación de " + N.nombre, icon: L.divIcon({ className: "", iconSize: [64, 78], iconAnchor: [32, 78], html: `<div class="pin"><span></span><img src="${N.logo}" alt=""></div>` }) })
       .addTo(m).on("click", () => open($("#gmaps").href, "_blank", "noopener"));
     // En computadora la ficha tapa la izquierda: el pin se corre a la derecha
-    const centrar = () => { m.invalidateSize(); m.setView([N.lat, N.lng], m.getZoom(), { animate: false }); m.panBy(innerWidth > 860 ? [-innerWidth * .22, -20] : [0, -10], { animate: false }); };
+    const centrar = () => { m.invalidateSize(); m.setView([N.lat, N.lng], m.getZoom(), { animate: false }); m.panBy(innerWidth > 860 ? [-Math.min(innerWidth * .2, 300), 0] : [0, -30], { animate: false }); };
     centrar(); let ancho = innerWidth; addEventListener("resize", () => { if (innerWidth !== ancho) { ancho = innerWidth; centrar(); } });
   };
   const vigia = new IntersectionObserver(([e]) => {
