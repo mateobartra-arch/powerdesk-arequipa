@@ -50,7 +50,7 @@ const NEGOCIO = {
   }
 };
 /* FUENTES DE FOTOS Y VIDEO (uso gratuito)
-   Camión:     secuencia 3D propia, hecha en Blender (carpeta media/camion).
+   Camión:     video 3D propio, hecho en Blender (carpeta media/camion).
                Tracto: modelo "SCANIA S730 V8 - RICK MODDING" de Rick_modding, CC BY 4.0
                https://sketchfab.com/3d-models/scania-s730-v8-rick-modding-d815e180d0e34c3f8edfc9a701f8b9cc
                (repintado y con el logo; el crédito visible del pie de página es obligatorio: no borrarlo)
@@ -85,8 +85,8 @@ const NEGOCIO = {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="media/favicon.png">
-<link rel="preload" as="image" href="media/camion/ancha/000.webp" media="(min-aspect-ratio: 19/20)" fetchpriority="high">
-<link rel="preload" as="image" href="media/camion/alta/000.webp" media="(max-aspect-ratio: 19/20)" fetchpriority="high">
+<link rel="preload" as="image" href="media/camion/ancha.webp" media="(min-aspect-ratio: 19/20)" fetchpriority="high">
+<link rel="preload" as="image" href="media/camion/alta.webp" media="(max-aspect-ratio: 19/20)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&display=swap">
@@ -129,7 +129,7 @@ h1,h2,h3{font-family:var(--titular);font-weight:400;text-transform:uppercase;lin
 /* Escena del camión */
 .escena{position:relative;height:620vh;height:620svh;margin-top:var(--cab)}
 .cuadro{position:sticky;top:var(--cab);height:calc(100vh - var(--cab));height:calc(100svh - var(--cab));min-height:480px;overflow:hidden;color:#fff;background:linear-gradient(#0d0d0f,#1d1b1a 38%,#4a423a 74%,#2c2621 79%,#0d0c0b)}
-.cuadro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.cuadro video{position:absolute;inset:0;width:100%;height:100%;z-index:2;object-fit:cover;object-position:68% 60%;pointer-events:none}
 .velo{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:var(--velo,1);background:linear-gradient(90deg,#0a0a0bf0 6%,#0a0a0bb8 34%,transparent 62%)}
 .velo.fin{opacity:var(--velo-fin,0);background:linear-gradient(to bottom left,#0a0a0bf0,#0a0a0b9e 26%,transparent 52%)}
 .cuadro::after{content:"";position:absolute;z-index:3;inset:auto 0 0;height:14%;background:linear-gradient(transparent,#0a0a0b99);pointer-events:none}
@@ -269,6 +269,7 @@ footer{background:#0f1012;color:#c9c6c1;padding:64px 0 28px;font-size:16px}
 }
 /* Pantalla alta (celular de pie): el texto va arriba y el camión abajo */
 @media (max-aspect-ratio:19/20){
+  .cuadro video{object-position:50% 80%}
   .velo{opacity:1;background:linear-gradient(#0a0a0bf5 8%,#0a0a0bc4 34%,#0a0a0b5c 47%,transparent 58%)}.velo.fin{display:none}
   .lema{left:var(--lado);right:var(--lado);top:5.5vh;width:auto;transform:none}
   .lema h1{font-size:min(14.4vw,9.6vh)}.lema .apoyo{font-size:17.5px}.lema .acciones{margin-top:18px}
@@ -330,7 +331,7 @@ footer{background:#0f1012;color:#c9c6c1;padding:64px 0 28px;font-size:16px}
 <main>
 <section class="escena" id="inicio" aria-label="Portada">
   <div class="cuadro" id="cuadro">
-    <canvas id="camion" role="img" aria-label="Tractocamión que levanta la tolva con su sistema hidráulico"></canvas>
+    <video id="camion" muted playsinline disablepictureinpicture disableremoteplayback aria-label="Tractocamión que levanta la tolva con su sistema hidráulico"></video>
     <div class="velo"></div><div class="velo fin"></div>
     <div class="lema" id="lema">
       <p class="ante">Sistemas hidráulicos para</p>
@@ -527,57 +528,24 @@ footer{background:#0f1012;color:#c9c6c1;padding:64px 0 28px;font-size:16px}
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ------------------------------------------------------------------
-  // Escena: una secuencia de imágenes 3D (hechas en Blender) avanza con
-  // el desplazamiento. Hay dos juegos: pantalla ancha y pantalla alta.
-  // fx, fy = qué parte de la imagen se conserva cuando la pantalla la recorta.
+  // Escena: un video 3D (hecho en Blender) avanza con el desplazamiento.
+  // Hay dos videos: pantalla ancha y pantalla alta (celular de pie).
+  // Hacia adelante se reproduce de verdad, más rápido cuanto más lejos
+  // está del punto pedido; hacia atrás salta al cuadro que toca.
   // ------------------------------------------------------------------
-  const cv = $("#camion"), ctx = cv.getContext("2d", { alpha: false }), escena = $("#inicio"), lema = $("#lema"), pasos = [...$$(".paso")], cuadro = $("#cuadro");
-  const SECUENCIA = {
-    ancha: { ruta: "media/camion/ancha/", total: 150, fx: .68, fy: .6 },
-    alta:  { ruta: "media/camion/alta/",  total: 120, fx: .5,  fy: .8 } };
+  const vid = $("#camion"), escena = $("#inicio"), lema = $("#lema"), pasos = [...$$(".paso")], cuadro = $("#cuadro");
+  const VIDEO = { ancha: "media/camion/ancha", alta: "media/camion/alta" };   // cada uno con su .mp4 y su .webp (primer cuadro)
   const mezcla = (a, b, t) => a + (b - a) * t, limite = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), suave = t => t * t * (3 - 2 * t);
   const TRAMOS = [[.12, .31], [.33, .49], [.51, .67], [.69, .84], [.87, 1.2]];
   const dePie = matchMedia("(max-aspect-ratio: 19/20)"), ahorro = navigator.connection && navigator.connection.saveData;
-  let cab = 0, an = 0, al = 0, dpr = 1, meta = 0, ahora = -1, visible = true, sec, sucio = false;
+  let cab = 0, al = 0, visible = true, cual = "", ritmo = 0;
 
-  // Carga: primero una imagen de cada 16 y después se va rellenando, para que se pueda bajar desde el primer momento.
-  const traer = cual => {
-    sec = SECUENCIA[cual]; if (sec.fotos) return;
-    sec.fotos = Array(sec.total).fill(null);
-    const mia = sec, orden = [], visto = new Set();
-    for (let salto = 16; salto >= (ahorro ? 4 : 1); salto /= 2) for (let i = 0; i < mia.total; i += salto) if (!visto.has(i)) { visto.add(i); orden.push(i); }
-    if (!visto.has(mia.total - 1)) orden.splice(1, 0, mia.total - 1);
-    let k = 0;
-    const sigue = () => {
-      if (k >= orden.length) return;
-      const i = orden[k++], im = new Image();
-      im.onload = () => { mia.fotos[i] = im; sucio = true; sigue(); }; im.onerror = sigue;
-      im.src = mia.ruta + String(i).padStart(3, "0") + ".webp";
-    };
-    for (let h = 0; h < 6; h++) sigue();
+  const elegir = () => {
+    const c = dePie.matches ? "alta" : "ancha"; if (c === cual) return;
+    cual = c; vid.preload = ahorro ? "metadata" : "auto"; vid.poster = VIDEO[c] + ".webp"; vid.src = VIDEO[c] + ".mp4"; vid.load();
   };
-  const cerca = i => {
-    const f = sec.fotos; if (f[i]) return i;
-    for (let d = 1; d < sec.total; d++) { if (f[i - d]) return i - d; if (f[i + d]) return i + d; }
-    return -1;
-  };
-  const medir = () => {
-    cab = $(".cabecera").offsetHeight; dpr = Math.min(devicePixelRatio || 1, 2); an = cuadro.clientWidth; al = cuadro.clientHeight;
-    cv.width = an * dpr; cv.height = al * dpr; traer(dePie.matches ? "alta" : "ancha"); ahora = -1;
-  };
-  const estampar = (im, alfa) => {
-    const z = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * z, h = im.naturalHeight * z;
-    ctx.globalAlpha = alfa; ctx.drawImage(im, (cv.width - w) * sec.fx, (cv.height - h) * sec.fy, w, h);
-  };
-  const dibujar = (p, enMarcha) => {
-    const q = p * (sec.total - 1), i = Math.floor(q), a = cerca(enMarcha ? i : Math.round(q));
-    if (a >= 0) {
-      estampar(sec.fotos[a], 1);
-      const b = Math.min(sec.total - 1, i + 1);                        // en movimiento se funde con la imagen siguiente
-      if (enMarcha && a === i && b > i && sec.fotos[b] && q - i > .04) estampar(sec.fotos[b], q - i);
-      ctx.globalAlpha = 1;
-    }
-    // Textos y velos
+  const medir = () => { cab = $(".cabecera").offsetHeight; al = cuadro.clientHeight; elegir(); };
+  const textos = p => {
     const fin = limite((p - .84) / .06);
     cuadro.style.setProperty("--velo", (1 - fin).toFixed(3)); cuadro.style.setProperty("--velo-fin", fin.toFixed(3));
     lema.style.opacity = 1 - limite((p - .02) / .06); lema.style.visibility = p > .08 ? "hidden" : "visible";
@@ -587,17 +555,33 @@ footer{background:#0f1012;color:#c9c6c1;padding:64px 0 28px;font-size:16px}
       el.style.setProperty("translate", `0 ${(p < (a + b) / 2 ? 1 : -1) * (1 - suave(o)) * 46}px`);
     });
   };
-  let antes = 0;
-  const cuadroACuadro = tiempo => {
-    const dt = Math.min(200, tiempo - antes); antes = tiempo;
-    if (visible) {
-      meta = limite((cab - escena.getBoundingClientRect().top) / (escena.offsetHeight - al));
-      const previo = ahora; ahora = ahora < 0 || quieto ? meta : Math.abs(meta - ahora) < .0002 ? meta : mezcla(ahora, meta, 1 - Math.exp(-dt / 130));
-      if (ahora !== previo || sucio) { sucio = false; dibujar(ahora, ahora !== meta); }
+  const controlar = () => {
+    if (!visible || document.hidden) { if (!vid.paused) vid.pause(); }
+    else {
+      const meta = limite((cab - escena.getBoundingClientRect().top) / (escena.offsetHeight - al)), largo = vid.duration - .08;
+      if (vid.readyState >= 1 && largo > 0) {
+        const t = meta * largo, d = t - vid.currentTime;
+        if (!vid.paused) {
+          if (d <= .02) vid.pause();                                             // llegó (o hay que retroceder)
+          else {
+            if (d > 1.5 && !vid.seeking) vid.currentTime = t - .4;               // muy lejos: se acerca de un salto
+            const r = Math.round(limite(d * 4, .5, 3) * 4) / 4; if (r !== ritmo) vid.playbackRate = ritmo = r;
+          }
+        } else if (!vid.seeking) {
+          if (d > .12 && !quieto) { vid.playbackRate = ritmo = Math.round(limite(d * 4, .5, 3) * 4) / 4; vid.play().catch(() => {}); }
+          else if (Math.abs(d) > .03) vid.currentTime = t;
+        }
+        textos(vid.currentTime / largo);
+      } else textos(meta);
     }
-    requestAnimationFrame(cuadroACuadro);
   };
+  // El control corre en cada cuadro de pantalla y, por si el navegador los frena, también en cada cuadro del video
+  const cuadroACuadro = () => { controlar(); requestAnimationFrame(cuadroACuadro); };
+  vid.addEventListener("timeupdate", controlar); document.addEventListener("visibilitychange", controlar);
+  if (vid.requestVideoFrameCallback) { const porCuadro = () => { controlar(); vid.requestVideoFrameCallback(porCuadro); }; vid.requestVideoFrameCallback(porCuadro); }
   new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(escena);
+  // Algunos celulares (modo de bajo consumo) solo dejan reproducir después del primer toque
+  addEventListener("touchend", () => { if (vid.paused) vid.play().then(() => vid.pause()).catch(() => {}); }, { once: true, passive: true });
   let anchoPrevio = 0; const ajustar = () => { if (innerWidth !== anchoPrevio || cuadro.clientHeight !== al) { anchoPrevio = innerWidth; medir(); } };
   addEventListener("resize", ajustar); ajustar(); requestAnimationFrame(cuadroACuadro);
 
